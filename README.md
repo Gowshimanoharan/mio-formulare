@@ -8,16 +8,32 @@ Studentisches Projekt, kein offizielles Angebot der Hochschule. Alle Personen, F
 
 ## Ablauf
 
-Reiter „Formulare“ → Formular auswählen → ausfüllen, Fehler erscheinen direkt in der Zeile → absenden → Bestätigung mit Status je Fach
+1. **Studierende** füllen das Formular aus. Fehler erscheinen direkt in der Zeile, fehlerhafte Anträge werden nicht weitergeleitet.
+2. Der **Studiendekan** bekommt den geprüften Antrag in seinem eigenen Bereich und unterschreibt.
+3. Das **Prüfungsamt** bekommt den unterschriebenen Antrag und bestätigt endgültig. Erst dann ist er verbucht.
 
-Anklickbar sind „Belegung / Prüfungsanmeldung“ und „Prüfungsabmeldung“.
+Studiendekan und Prüfungsamt können einen Antrag mit Begründung zurückgeben. Studierende sehen den Stand unter „Meine Anträge“.
+
+Ziel ist, überflüssige Mehrarbeit zu vermeiden. Die Entscheidung bleibt bei den Menschen.
+
+Ausfüllbar sind „Belegung / Prüfungsanmeldung“ und „Prüfungsabmeldung“.
+
+## Was das System prüft
+
+- **Person:** Name, Matrikelnummer (6 Ziffern, passend zum MIO-Konto), Kürzel des Studiengangs, Semester
+- **Fach:** Fachnummer (5 Ziffern, vorhanden), passt zum Studiengang, erlaubte Belegungsart, nicht doppelt
+- **Zulässigkeit:** Frist, richtiges Semester, Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden
+- **Termine:** keine zwei Prüfungen gleichzeitig
+- **Vollständigkeit:** Pflichtangaben und Bestätigung
 
 ## Vorführen
 
 Die dunkle Leiste unten gehört nicht zum Portal.
 
+- **Studierende / Studiendekan / Prüfungsamt:** wechselt die Ansicht. Die Zahl zeigt, wie viele Anträge dort warten.
 - **Simulierte Zeit:** verändert die Uhrzeit, um Fristen ablaufen zu lassen
-- **Beispiel-Knöpfe:** füllen das geöffnete Formular aus, z. B. „Zu spät“ oder „Falsche Fachnummer“
+- **Beispiel-Knöpfe:** füllen das geöffnete Formular aus, z. B. „Zu spät“ oder „Falsche Matrikelnummer“
+- **Neu starten:** setzt alles zurück, ebenso wie Neuladen der Seite
 
 ## Etwas ändern
 
@@ -27,9 +43,11 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 | --- | --- |
 | `START_ZEIT` | Uhrzeit, mit der die Vorführung beginnt |
 | `FRIST_STUNDEN` | Wie viele Stunden vor der Prüfung An- und Abmeldung enden |
-| `PERSON` | Beispielperson |
-| `FAECHER` | Fachnummern, Namen und Prüfungstermine |
-| `angemeldet` | Prüfungen, zu denen die Beispielperson schon angemeldet ist |
+| `PERSON`, `DEKAN`, `AMT` | Beispielpersonen |
+| `STUDIENGAENGE` | Kürzel und Namen |
+| `WEG` | Welche Stellen ein Antrag durchläuft |
+| `FAECHER` | Nummer, Studiengang, Name, Prüfungsart, Belegungsarten, Termin, Voraussetzung |
+| `BESTANDEN`, `ANGEMELDET` | Ausgangslage der Beispielperson |
 | `FORMULARE` | Die acht Formulare in der Übersicht |
 
 Ändert ihr Fachnummern oder Termine, passt auch die Beispiele in Abschnitt 5 an.
@@ -37,5 +55,6 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 ## Noch offen
 
 - Aufbau der Prüfungsabmeldung (bisher ein Entwurf ohne Originalformular)
+- Muss der Studiendekan auch Abmeldungen unterschreiben? (bisher ja, änderbar in `WEG`)
+- Zählt für die Frist das Absenden oder die Bestätigung? (bisher das Absenden)
 - Namen der sechs übrigen Formulare
-- Verbucht das System gültige Anträge automatisch, oder gibt das Prüfungsamt sie frei?
