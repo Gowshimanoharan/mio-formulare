@@ -150,9 +150,10 @@ dialog::backdrop{background:#0008}
 /* ---------- Vorführleiste (gehört nicht zum Portal) ---------- */
 .demo{position:fixed;left:0;right:0;bottom:0;background:#262626;color:#fff;padding:10px 24px;display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;font-size:14px;z-index:20}
 .demo label{display:flex;gap:8px;align-items:center}
-.demo input{height:36px;background:#fff;color:#000;border:0;padding:0 8px;font-size:15px}
+.demo input,.demo select{height:36px;background:#fff;color:#000;border:0;padding:0 8px;font-size:15px}
 .demo button{background:#454545;color:#fff;border:1px solid #888;min-height:36px;padding:0 12px}
 .demo button:hover{background:#5c5c5c}
+.demo #folge button{background:#ffc83d;color:#000;border-color:#ffc83d;font-weight:700}
 .demo button[aria-pressed=true]{background:#fff;color:#000;font-weight:600}
 .zahl{background:#c4411a;color:#fff;border-radius:10px;padding:1px 7px;margin-left:7px;font-size:13px;font-weight:700}
 .demo div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -200,6 +201,8 @@ dialog::backdrop{background:#0008}
 <aside class="demo" aria-label="Vorführleiste">
   <b>Vorführung</b>
   <div id="rollen" role="group" aria-label="Ansicht wechseln"></div>
+  <label id="dekanwahl" hidden>Dekan für <select id="dekanvon"></select></label>
+  <div id="folge"></div>
   <label>Simulierte Zeit <input type="datetime-local" id="zeit"></label>
   <button data-neustart>Neu starten</button>
   <div id="beispiele"></div>
@@ -219,11 +222,14 @@ const START_ZEIT = '2027-01-25T10:00';  // Zeit, mit der die Vorführung beginnt
 const FRIST_STUNDEN = 24;               // An- und Abmeldung bis so viele Stunden vor der Prüfung
 const PRUEFUNG_MINUTEN = 90;            // Prüfungen, die näher beieinander liegen, gelten als Terminkonflikt
 const PERSON = { name: 'Mustermann, Alex', matrikel: '123456', studiengang: 'HF', semester: '2' }; // Daten im MIO-Konto
-const DEKAN = 'Prof. Dr. Robin Beispiel', AMT = 'Sam Muster';
+const AMT = 'Sam Muster';
 const STUDIENGAENGE = { HF: 'Human Factors', IP: 'Ingenieurpsychologie', MD: 'Mediendesign', WI: 'Wirtschaftsinformatik' };
+// Zuständig ist immer der Studiendekan des eigenen Studiengangs, auch wenn ein Fach aus einem anderen Studiengang gewählt wird
+const DEKANE = { HF: 'Prof. Dr. Robin Beispiel', IP: 'Prof. Dr. Luca Probe', MD: 'Prof. Dr. Noa Vorlage', WI: 'Prof. Dr. Jona Entwurf' };
 
-// Weg eines Antrags nach der automatischen Prüfung: erst Studiendekan, dann Prüfungsamt
-const WEG = { belegung: ['dekan', 'amt'], abmeldung: ['dekan', 'amt'] };
+// Weg eines Antrags nach der automatischen Prüfung.
+// Die Wahl von Fächern unterschreibt ausnahmslos der Studiendekan, eine Abmeldung geht direkt ans Prüfungsamt.
+const WEG = { belegung: ['dekan', 'amt'], abmeldung: ['amt'] };
 
 // Fächer (alle Nummern und Termine sind erfunden)
 // Nummer, Studiengang, Name, Prüfungsart, erlaubte Belegungsarten (erste = Vorschlag), Prüfungstermin ('' = keine Prüfung in diesem Semester), Voraussetzung
@@ -265,10 +271,10 @@ const REITER = [
 // Die drei Ansichten der Vorführung
 const ROLLEN = {
   studi: { knopf: 'Studierende', balken: 'Rückgemeldet für Wintersemester 2026/27', person: 'Personendaten: ' + PERSON.name },
-  dekan: { knopf: 'Studiendekan', balken: 'Bereich Studiendekan', person: 'Angemeldet: ' + DEKAN, offen: 'Zur Unterschrift', fertig: 'Bearbeitet',
+  dekan: { knopf: 'Studiendekan', balken: 'Bereich Studiendekan', offen: 'Zur Unterschrift', fertig: 'Bearbeitet',
     text: 'Diese Anträge hat das System bereits geprüft. Fehlerhafte Anträge kommen hier nicht an.', aktion: 'Unterschreiben und weiterleiten' },
   amt: { knopf: 'Prüfungsamt', balken: 'Bereich Prüfungsamt', person: 'Angemeldet: ' + AMT, offen: 'Zur Bestätigung', fertig: 'Bearbeitet',
-    text: 'Diese Anträge sind geprüft und vom Studiendekan unterschrieben. Es fehlt nur noch Ihre Bestätigung.', aktion: 'Endgültig bestätigen' }
+    text: 'Diese Anträge sind geprüft, Belegungen sind bereits vom Studiendekan unterschrieben. Es fehlt nur noch Ihre Bestätigung.', aktion: 'Endgültig bestätigen' }
 };
 
 // Übersicht. "ziel" macht ein Formular anklickbar. "bild" bestimmt die Vorschau:
@@ -300,16 +306,22 @@ let hinweisTimer;
 function zeigeHinweis(t) { const h = $('#hinweis'); h.textContent = t; h.hidden = false; clearTimeout(hinweisTimer); hinweisTimer = setTimeout(() => h.hidden = true, 2600); }
 
 /* ---------- Anträge und ihr Stand ---------- */
-let angemeldet = [...ANGEMELDET], naechsteNr = 3, rolle = 'studi', seite = '', offenerAntrag = 0;
-const antraege = [ // zwei Anträge anderer (erfundener) Studierender, damit die Eingänge nicht leer sind
+let angemeldet = [...ANGEMELDET], naechsteNr = 4, rolle = 'studi', seite = '', offenerAntrag = 0;
+let dekanVon = 'HF', verfolgt = 0; // Studiengang der gezeigten Dekan-Ansicht; Antrag, dem die Vorführung folgt
+const antraege = [ // Anträge anderer (erfundener) Studierender, damit die Eingänge nicht leer sind
   { id: 1, art: 'belegung', person: { name: 'Beispiel, Kim', matrikel: '654321', studiengang: 'HF', semester: '3' }, zeit: new Date('2027-01-25T08:40'), stand: 'dekan', schritte: {},
     zeilen: [{ f: fach('20109'), bel: 'SpezM', bem: '' }, { f: fach('45001'), bel: 'W', bem: '' }] },
-  { id: 2, art: 'abmeldung', person: { name: 'Muster, Toni', matrikel: '246810', studiengang: 'HF', semester: '1' }, zeit: new Date('2027-01-22T15:10'), stand: 'amt', schritte: { dekan: new Date('2027-01-25T08:15') },
-    zeilen: [{ f: fach('20102') }] }
+  { id: 2, art: 'abmeldung', person: { name: 'Muster, Toni', matrikel: '246810', studiengang: 'HF', semester: '1' }, zeit: new Date('2027-01-22T15:10'), stand: 'amt', schritte: {},
+    zeilen: [{ f: fach('20102') }] },
+  { id: 3, art: 'belegung', person: { name: 'Probe, Mika', matrikel: '135790', studiengang: 'IP', semester: '2' }, zeit: new Date('2027-01-25T09:20'), stand: 'dekan', schritte: {},
+    zeilen: [{ f: fach('28202'), bel: 'W', bem: '' }] }
 ];
+const beiMir = (a, r = rolle) => r !== 'dekan' || (a.art === 'belegung' && a.person.studiengang === dekanVon); // Dekane sehen nur ihren Studiengang
+const wartend = r => antraege.filter(a => a.stand === r && beiMir(a, r));
+const dekanName = a => DEKANE[a.person.studiengang];
 const laeuft = a => a.stand === 'dekan' || a.stand === 'amt';
 const wartet = nr => antraege.some(a => a.eigen && laeuft(a) && a.zeilen.some(z => z.f.nr === nr));
-const standText = a => ({ dekan: 'Wartet auf Unterschrift des Studiendekans', amt: 'Unterschrieben, wartet auf Bestätigung des Prüfungsamts', fertig: a.art === 'belegung' ? 'Bestätigt, Anmeldung verbucht' : 'Bestätigt, Abmeldung verbucht', zurueck: 'Zurückgegeben: ' + a.grund })[a.stand];
+const standText = a => ({ dekan: `Wartet auf Unterschrift des Studiendekans ${a.person.studiengang}`, amt: (a.schritte.dekan ? 'Unterschrieben, wartet' : 'Wartet') + ' auf Bestätigung des Prüfungsamts', fertig: a.art === 'belegung' ? 'Bestätigt, Anmeldung verbucht' : 'Bestätigt, Abmeldung verbucht', zurueck: 'Zurückgegeben: ' + a.grund })[a.stand];
 const standKlasse = a => a.stand === 'fertig' ? 'ok' : a.stand === 'zurueck' ? 'nein' : 'warte';
 // Worauf der Studiendekan achten sollte (kein Fehler)
 const auffaellig = (z, a) => a.art !== 'belegung' ? '' : z.f.sg !== a.person.studiengang ? 'anderer Studiengang' : z.bel === 'P' ? 'vorgezogenes Pflichtfach' : '';
@@ -320,14 +332,17 @@ const auffaellig = (z, a) => a.art !== 'belegung' ? '' : z.f.sg !== a.person.stu
 function gehe(ziel) {
   seite = ziel;
   const studi = rolle === 'studi', R = ROLLEN[rolle];
-  const zahl = antraege.filter(a => a.stand === rolle).length;
+  const zahl = wartend(rolle).length;
   const reiterliste = studi ? REITER : [['eingang', `${R.offen} (${zahl})`], ['bearbeitet', R.fertig]];
   const aktiv = ['belegung', 'abmeldung', 'antrag'].includes(ziel) ? (studi ? 'formulare' : 'eingang') : ziel;
   $('.haupt [data-reiter]').classList.toggle('an', studi);
-  $('.balken').textContent = R.balken; $('.person').textContent = R.person;
+  $('.balken').textContent = R.balken + (rolle === 'dekan' ? ' ' + STUDIENGAENGE[dekanVon] : ''); $('.person').textContent = rolle === 'dekan' ? 'Angemeldet: ' + DEKANE[dekanVon] : R.person;
   $('#reiter').innerHTML = reiterliste.map(([id, n]) => `<button data-reiter="${id}" class="${id === aktiv ? 'an' : ''}"${id === aktiv ? ' aria-current="page"' : ''}>${n}${id === 'formulare' ? '<span class="neu">NEU</span>' : ''}</button>`).join('');
   $('.pfad').innerHTML = 'Sie sind hier: ' + (studi ? ['Startseite', 'Mein Studium', 'Studienservice', ...(aktiv === 'formulare' ? ['Formulare'] : [])] : ['Startseite', 'Studienservice', R.knopf]).map((t, i, l) => `<span>${i === l.length - 1 ? `<b>${t}</b>` : t}</span>`).join('<i>›</i>');
-  $('#rollen').innerHTML = Object.entries(ROLLEN).map(([id, r]) => { const n = antraege.filter(a => a.stand === id).length; return `<button data-rolle="${id}" aria-pressed="${id === rolle}">${r.knopf}${n ? `<span class="zahl">${n}</span>` : ''}</button>`; }).join('');
+  $('#rollen').innerHTML = Object.entries(ROLLEN).map(([id, r]) => { const n = wartend(id).length; return `<button data-rolle="${id}" aria-pressed="${id === rolle}">${r.knopf}${n ? `<span class="zahl">${n}</span>` : ''}</button>`; }).join('');
+  $('#dekanwahl').hidden = rolle !== 'dekan'; $('#dekanvon').value = dekanVon;
+  const v = antraege.find(a => a.id === verfolgt), station = v && (laeuft(v) ? v.stand : 'studi');
+  $('#folge').innerHTML = v && !(ziel === 'antrag' && offenerAntrag === v.id && rolle === station) ? `<button data-folge="${station}">${station === 'studi' ? 'Weiter: Was die Studierenden jetzt sehen' : 'Weiter: Was ' + (station === 'dekan' ? 'beim Studiendekan' : 'beim Prüfungsamt') + ' ankommt'} ›</button>` : '';
   $('#beispiele').innerHTML = (BEISPIELE[ziel] || []).map((b, i) => `<button data-beispiel="${i}">${b[0]}</button>`).join('');
   (SEITEN[ziel] || SEITEN.leer)();
 }
@@ -355,7 +370,7 @@ const kopfzeile = '<tr><th>Name, Vorname</th><th style="width:20%">Matrikel-Nr.<
 const kopf = () => `<div class="rolle schmal"><table id="kopf">${kopfzeile}<tr>${[['name', 'Name, Vorname'], ['matrikel', 'Matrikelnummer'], ['studiengang', 'Studiengang'], ['semester', 'Semester']].map(([k, l]) => `<td class="feld"><input data-kopf="${k}" aria-label="${l}" value="${esc(PERSON[k])}" autocomplete="off"></td>`).join('')}</tr><tr class="meldung" hidden><td colspan="4" role="alert"></td></tr></table></div><p class="klein">Aus Ihrem MIO-Konto übernommen. Änderungen werden mit Ihrer Einschreibung abgeglichen.</p>`;
 const abschluss = (zusage, knopf) => `<label class="zusage"><input type="checkbox" id="zusage"><span>${zusage}</span></label><div class="senden"><span>Datum: <span id="heute"></span></span><button class="knopf" type="submit">${knopf}</button></div>`;
 const blattkopf = titel => `<button class="zurueck" data-reiter="formulare">‹ Zurück zu allen Formularen</button><form class="papier" novalidate><div class="oben"><span>An das Prüfungsamt der Hochschule</span><span>Hochschule</span></div><div id="sammel" role="alert" tabindex="-1"></div><h2>${titel}</h2>`;
-const wegtext = '<p><b>So geht es weiter:</b> Das System prüft Ihre Angaben. Danach unterschreibt der Studiendekan, und das Prüfungsamt bestätigt endgültig. Für die Frist zählt der Zeitpunkt, zu dem Sie absenden.</p>';
+const wegtext = a => `<p><b>So geht es weiter:</b> Das System prüft Ihre Angaben. Danach ${WEG[a].includes('dekan') ? `unterschreibt der Studiendekan Ihres Studiengangs (${DEKANE[PERSON.studiengang]}), und das Prüfungsamt bestätigt endgültig` : 'bestätigt das Prüfungsamt die Abmeldung endgültig'}. Für die Frist zählt der Zeitpunkt, zu dem Sie absenden.</p>`;
 const fachkopf = zusatz => `<tr><th style="width:11%">Studiengang/ Vertiefung</th><th style="width:11%">Fach-Nr.</th><th>Fachbezeichnung</th><th style="width:11%">Belegungsart *)</th><th style="width:9%">Prüfungsart **)</th>${zusatz ? '' : `<th style="width:14%">genehmigt (Studiendekan)</th><th style="width:16%">Bemerkung</th>`}</tr>`;
 const zeile = zusatz => `<tr class="eintrag" data-zusatz="${zusatz ? 1 : ''}"><td class="feld"><select class="sg" aria-label="Studiengang"><option></option>${Object.keys(STUDIENGAENGE).map(k => `<option>${k}</option>`).join('')}</select></td><td class="feld"><input class="nr" inputmode="numeric" list="nummern" aria-label="Fachnummer" autocomplete="off"></td><td class="bez"></td>
   ${zusatz ? '<td class="mitte">Z</td>' : '<td class="feld"><select class="belart" aria-label="Belegungsart"><option></option><option>P</option><option>W</option><option>SpezM</option><option>WahlM</option></select></td>'}
@@ -365,7 +380,7 @@ const erklaerung = a => `<div class="fuss"><b>Erläuterungen:</b> ${a === 'beleg
 
 function verlauf(a) {
   const weg = WEG[a.art], pos = a.stand === 'fertig' ? weg.length : weg.indexOf(a.stand === 'zurueck' ? a.von : a.stand);
-  const punkte = [['Automatisch geprüft', a.zeit], ...weg.map(w => [w === 'dekan' ? 'Unterschrift Studiendekan' : 'Bestätigung Prüfungsamt', a.schritte[w]])];
+  const punkte = [['Automatisch geprüft', a.zeit], ...weg.map(w => [w === 'dekan' ? 'Unterschrift Studiendekan ' + a.person.studiengang : 'Bestätigung Prüfungsamt', a.schritte[w]])];
   return `<ol class="verlauf">${punkte.map(([t, z], i) => { const k = i <= pos ? 'fertig' : i === pos + 1 ? (a.stand === 'zurueck' ? 'stopp' : 'dran') : ''; return `<li class="${k}"><b>${t}</b><span>${k === 'fertig' ? datum(z) : k === 'dran' ? 'in Bearbeitung' : k === 'stopp' ? 'zurückgegeben' : 'ausstehend'}</span></li>`; }).join('')}</ol>`;
 }
 const liste = (l, wer) => `<div class="rolle"><table class="liste"><tr>${wer ? '<th>Studierende/r</th>' : ''}<th>Formular</th><th>Eingereicht</th><th>Stand</th><th></th></tr>${l.map(a => `<tr>${wer ? `<td>${esc(a.person.name)}</td>` : ''}<td>${artname(a.art)}</td><td>${datum(a.zeit)}</td><td class="${standKlasse(a)}">${esc(standText(a))}</td><td><button class="oeffnen" data-antrag="${a.id}">Öffnen</button></td></tr>`).join('')}</table></div>`;
@@ -378,7 +393,7 @@ function dokument(a) {
     <div class="rolle schmal"><table>${kopfzeile}<tr><td>${esc(p.name)}</td><td>${esc(p.matrikel)}</td><td>${esc(p.studiengang)}</td><td>${esc(p.semester)}</td></tr></table></div>
     ${a.art === 'belegung' ? (l1.length ? '<h3>1. Vorgezogene Pflichtfächer und Wahlpflichtfächer</h3>' + tab(l1) : '') + (l2.length ? '<h3>2. Zusatzfächer</h3>' + tab(l2, 1) : '')
       : `<h3>Abmeldung von</h3><div class="rolle"><table><tr><th>Fach-Nr.</th><th>Fachbezeichnung</th><th>Prüfungsart</th><th>Prüfungstermin</th></tr>${a.zeilen.map(z => `<tr><td>${z.f.nr}</td><td>${z.f.name}</td><td>${z.f.art}</td><td>${datum(new Date(z.f.termin))}</td></tr>`).join('')}</table></div>`}
-    <div class="unterschriften"><div><span class="sig">${esc(p.name.split(', ').reverse().join(' '))}</span>Digital eingereicht, ${datum(a.zeit)}<b>Studierende/r</b></div><div><span class="sig">${sig ? DEKAN : ''}</span>${sig ? 'Digital unterschrieben, ' + datum(sig) : 'Unterschrift ausstehend'}<b>Studiendekan</b></div></div>${erklaerung(a.art)}</div>`;
+    <div class="unterschriften"><div><span class="sig">${esc(p.name.split(', ').reverse().join(' '))}</span>Digital eingereicht, ${datum(a.zeit)}<b>Studierende/r</b></div>${WEG[a.art].includes('dekan') ? `<div><span class="sig">${sig ? dekanName(a) : ''}</span>${sig ? 'Digital unterschrieben, ' + datum(sig) : 'Unterschrift ausstehend'}<b>Studiendekan ${STUDIENGAENGE[p.studiengang]}</b></div>` : ''}</div>${erklaerung(a.art)}</div>`;
 }
 
 const SEITEN = {
@@ -393,7 +408,7 @@ const SEITEN = {
 
   belegung() {
     inhalt.innerHTML = blattkopf(artname('belegung')) + `<div class="semester"><label for="semester">Prüfungsanmeldung</label><select id="semester"><option>Wintersemester 2026/27</option><option>Sommersemester 2027</option></select></div><div class="semfehler" id="semfehler" role="alert"></div>` + kopf() + `
-      <p><b>Die auf diesem Formular angegebenen Belegungen sind rechtsverbindlich. Eine Anmeldung ist bis ${FRIST_STUNDEN} Stunden vor der Prüfung möglich.</b></p>${wegtext}
+      <p><b>Die auf diesem Formular angegebenen Belegungen sind rechtsverbindlich. Eine Anmeldung ist bis ${FRIST_STUNDEN} Stunden vor der Prüfung möglich.</b></p>${wegtext('belegung')}
       <h3>1. Vorgezogene Pflichtfächer und Wahlpflichtfächer</h3>
       <p>Wahlpflichtfächer werden mit der Belegung prüfungsrechtlich zu Pflichtfächern, sie müssen also bestanden werden. Ersatzfächer und Fächer für ein Auslandsstudiensemester geben Sie bitte unter „Bemerkung“ an.</p>
       <div class="rolle"><table id="t1">${fachkopf()}${zeile().repeat(4)}</table></div>${knoepfe('t1')}
@@ -408,7 +423,7 @@ const SEITEN = {
   abmeldung() {
     const l = FAECHER.filter(f => angemeldet.includes(f.nr));
     inhalt.innerHTML = blattkopf(artname('abmeldung')) + `<div class="semester">Wintersemester 2026/27</div>` + kopf() + `
-      <p><b>Eine Abmeldung ist bis ${FRIST_STUNDEN} Stunden vor der Prüfung möglich.</b> Danach gilt die Anmeldung als verbindlich.</p>${wegtext}
+      <p><b>Eine Abmeldung ist bis ${FRIST_STUNDEN} Stunden vor der Prüfung möglich.</b> Danach gilt die Anmeldung als verbindlich.</p>${wegtext('abmeldung')}
       <h3>Angemeldete Prüfungen</h3><p>Kreuzen Sie an, von welchen Prüfungen Sie sich abmelden möchten.</p>
       <div class="rolle"><table id="t3"><tr><th style="width:9%">abmelden</th><th style="width:10%">Fach-Nr.</th><th>Fachbezeichnung</th><th style="width:9%">Prüfungsart</th><th style="width:22%">Prüfungstermin</th><th style="width:22%">Abmeldung bis</th></tr>
       ${l.map(f => `<tr class="eintrag" data-nr="${f.nr}"><td class="mitte"><input type="checkbox" class="ab" aria-label="${f.name} abmelden"></td><td>${f.nr}</td><td>${f.name}</td><td class="mitte">${f.art}</td><td>${datum(new Date(f.termin))}</td><td>${datum(frist(f))}</td></tr><tr class="meldung" hidden><td colspan="6" role="alert"></td></tr>`).join('') || '<tr><td colspan="6">Sie sind zu keiner Prüfung angemeldet.</td></tr>'}</table></div>
@@ -416,14 +431,14 @@ const SEITEN = {
     pruefe();
   },
 
-  eingang() { const l = antraege.filter(a => a.stand === rolle); inhalt.innerHTML = `<h2>${ROLLEN[rolle].offen}</h2><p>${ROLLEN[rolle].text}</p>${l.length ? liste(l, 1) : '<p class="leer">Zurzeit liegt nichts vor.</p>'}`; },
-  bearbeitet() { const l = antraege.filter(a => a.schritte[rolle] || a.von === rolle); inhalt.innerHTML = `<h2>Bearbeitete Anträge</h2>${l.length ? liste(l, 1) : '<p class="leer">Noch keine bearbeiteten Anträge.</p>'}`; },
+  eingang() { const l = wartend(rolle).reverse(); inhalt.innerHTML = `<h2>${ROLLEN[rolle].offen}</h2><p>${ROLLEN[rolle].text}</p>${l.length ? liste(l, 1) : '<p class="leer">Zurzeit liegt nichts vor.</p>'}`; },
+  bearbeitet() { const l = antraege.filter(a => beiMir(a) && (a.schritte[rolle] || a.von === rolle)); inhalt.innerHTML = `<h2>Bearbeitete Anträge</h2>${l.length ? liste(l, 1) : '<p class="leer">Noch keine bearbeiteten Anträge.</p>'}`; },
 
   antrag() {
     const a = antraege.find(x => x.id === offenerAntrag), dran = a.stand === rolle, studi = rolle === 'studi';
-    const checks = ['Name, Matrikelnummer, Studiengang und Semester stimmen mit der Einschreibung überein', `Frist eingehalten (mindestens ${FRIST_STUNDEN} Stunden vor der Prüfung)`, ...(a.art === 'belegung' ? ['Fachnummern, Studiengang und Belegungsart passen zusammen', 'Keine doppelten Fächer, keine Terminkonflikte, Voraussetzungen erfüllt'] : ['Anmeldung zu allen Prüfungen liegt vor']), ...(rolle === 'amt' && a.schritte.dekan ? ['Vom Studiendekan unterschrieben'] : [])];
+    const checks = ['Name, Matrikelnummer, Studiengang und Semester stimmen mit der Einschreibung überein', `Frist eingehalten (mindestens ${FRIST_STUNDEN} Stunden vor der Prüfung)`, ...(a.art === 'belegung' ? ['Fachnummern, Studiengang und Belegungsart passen zusammen', 'Keine doppelten Fächer, keine Terminkonflikte, Voraussetzungen erfüllt'] : ['Anmeldung zu allen Prüfungen liegt vor']), ...(rolle === 'amt' && a.schritte.dekan ? [`Unterschrieben vom zuständigen Studiendekan (${a.person.studiengang}): ${dekanName(a)}`] : [])];
     inhalt.innerHTML = `<button class="zurueck" data-reiter="${studi ? 'formulare' : 'eingang'}">‹ Zurück zur Übersicht</button>
-      <div class="ergebnis"><div class="stand ${standKlasse(a)}" tabindex="-1"><h2>${studi && a.stand === 'dekan' ? 'Ihr Antrag ist geprüft und unterwegs' : a.stand === 'zurueck' ? 'Antrag zurückgegeben' : a.stand === 'fertig' ? 'Antrag bestätigt' : artname(a.art)}</h2><p>${esc(standText(a))}${studi && laeuft(a) ? '. Sie müssen nichts weiter tun und keine E‑Mail schreiben.' : ''}</p></div>${verlauf(a)}
+      <div class="ergebnis"><div class="stand ${standKlasse(a)}" tabindex="-1"><h2>${studi && laeuft(a) ? 'Ihr Antrag ist geprüft und unterwegs' : dran ? 'Neu eingegangen: ' + artname(a.art) + ' von ' + esc(a.person.name.split(', ').reverse().join(' ')) : a.stand === 'zurueck' ? 'Antrag zurückgegeben' : a.stand === 'fertig' ? 'Antrag bestätigt' : artname(a.art)}</h2><p>${esc(standText(a))}${studi && laeuft(a) ? '. Sie müssen nichts weiter tun und keine E‑Mail schreiben.' : ''}</p></div>${verlauf(a)}
       ${studi ? '' : `<div class="checks"><b>Vom System geprüft</b><ul>${checks.map(c => `<li>${c}</li>`).join('')}</ul></div>`}
       ${dran ? `<div class="entscheiden"><button class="knopf" data-weiter>${ROLLEN[rolle].aktion}</button><button class="knopf hell" data-zurueckgeben>Zurückgeben</button></div><form class="grundform" hidden><label for="grund">Grund für die Rückgabe (sieht die studierende Person)</label><input id="grund" autocomplete="off"><button class="knopf" type="submit">Mit Grund zurückgeben</button></form>` : ''}</div>${dokument(a)}`;
   }
@@ -533,13 +548,13 @@ function absenden() {
   sammel.innerHTML = text ? `<div class="kasten fehler">${text}</div>` : '';
   if (text) { sammel.focus({ preventScroll: true }); sammel.scrollIntoView({ block: 'center' }); return; }
   const a = { id: naechsteNr++, eigen: true, art: seite, person: PERSON, zeit: jetzt(), stand: WEG[seite][0], schritte: {}, zeilen: erg.zeilen };
-  antraege.push(a); zeigeAntrag(a.id);
+  antraege.push(a); verfolgt = a.id; zeigeAntrag(a.id);
 }
 function zeigeAntrag(id) { offenerAntrag = id; gehe('antrag'); $('.stand').focus({ preventScroll: true }); $('#reiter').scrollIntoView({ block: 'start' }); }
 
 // Studiendekan unterschreibt oder Prüfungsamt bestätigt: Antrag geht zur nächsten Stelle
 function weiter() {
-  const a = antraege.find(x => x.id === offenerAntrag), weg = WEG[a.art];
+  const a = antraege.find(x => x.id === offenerAntrag), weg = WEG[a.art]; if (a.eigen) verfolgt = a.id;
   a.schritte[rolle] = jetzt(); a.stand = weg[weg.indexOf(rolle) + 1] || 'fertig';
   if (a.stand === 'fertig' && a.eigen) { const nrn = a.zeilen.map(z => z.f.nr); angemeldet = a.art === 'belegung' ? angemeldet.concat(nrn) : angemeldet.filter(n => !nrn.includes(n)); }
   zeigeHinweis(a.stand === 'amt' ? 'Unterschrieben und ans Prüfungsamt weitergeleitet' : 'Bestätigt und verbucht'); gehe('eingang');
@@ -609,6 +624,7 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if ('aus' in d) zeigeHinweis('Im Prototyp nicht verfügbar');
   else if (d.rolle) { rolle = d.rolle; gehe(rolle === 'studi' ? 'formulare' : 'eingang'); scrollTo(0, 0); }
+  else if (d.folge) { rolle = d.folge; if (rolle === 'dekan') dekanVon = PERSON.studiengang; zeigeAntrag(verfolgt); }
   else if (d.reiter) { if (d.reiter === 'studiengaenge') rolle = 'studi'; gehe(d.reiter); if (b.classList.contains('zurueck')) $('#reiter').scrollIntoView({ block: 'nearest' }); }
   else if (d.formular) { gehe(d.formular); $('#reiter').scrollIntoView({ block: 'start' }); }
   else if (d.antrag) zeigeAntrag(+d.antrag);
@@ -626,9 +642,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 inhalt.addEventListener('input', () => pruefe());
 inhalt.addEventListener('focusout', () => setTimeout(pruefe));
 zeitfeld.addEventListener('input', () => pruefe());
+$('#dekanvon').addEventListener('change', e => { dekanVon = e.target.value; gehe('eingang'); });
 verzeichnis.addEventListener('input', zeigeVerzeichnis);
 
 $('#suchsg').innerHTML = '<option value="">Alle Studiengänge</option>' + Object.entries(STUDIENGAENGE).map(([k, n]) => `<option value="${k}">${k}, ${n}</option>`).join('');
+$('#dekanvon').innerHTML = Object.entries(STUDIENGAENGE).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
 zeitfeld.value = START_ZEIT;
 gehe('formulare');
 </script>

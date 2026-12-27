@@ -9,8 +9,8 @@ Studentisches Projekt, kein offizielles Angebot der Hochschule. Alle Personen, F
 ## Ablauf
 
 1. **Studierende** füllen das Formular aus. Fehler erscheinen direkt in der Zeile, fehlerhafte Anträge werden nicht weitergeleitet.
-2. Der **Studiendekan** bekommt den geprüften Antrag in seinem eigenen Bereich und unterschreibt.
-3. Das **Prüfungsamt** bekommt den unterschriebenen Antrag und bestätigt endgültig. Erst dann ist er verbucht.
+2. Der **Studiendekan des eigenen Studiengangs** bekommt jede Belegung in seinem eigenen Bereich und unterschreibt. Das gilt ausnahmslos, auch für Fächer aus anderen Studiengängen. Prüfungsabmeldungen überspringen diesen Schritt.
+3. Das **Prüfungsamt** bekommt den geprüften und unterschriebenen Antrag und bestätigt endgültig. Erst dann ist er verbucht.
 
 Studiendekan und Prüfungsamt können einen Antrag mit Begründung zurückgeben. Studierende sehen den Stand unter „Meine Anträge“.
 
@@ -31,6 +31,8 @@ Ausfüllbar sind „Belegung / Prüfungsanmeldung“ und „Prüfungsabmeldung�
 Die dunkle Leiste unten gehört nicht zum Portal.
 
 - **Studierende / Studiendekan / Prüfungsamt:** wechselt die Ansicht. Die Zahl zeigt, wie viele Anträge dort warten.
+- **Gelber Knopf „Weiter“:** folgt dem abgesendeten Antrag zur nächsten Stelle
+- **Dekan für …:** zeigt den Bereich der einzelnen Studiengänge (nur in der Ansicht Studiendekan)
 - **Simulierte Zeit:** verändert die Uhrzeit, um Fristen ablaufen zu lassen
 - **Beispiel-Knöpfe:** füllen das geöffnete Formular aus, z. B. „Zu spät“ oder „Falsche Matrikelnummer“
 - **Neu starten:** setzt alles zurück, ebenso wie Neuladen der Seite
@@ -43,7 +45,7 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 | --- | --- |
 | `START_ZEIT` | Uhrzeit, mit der die Vorführung beginnt |
 | `FRIST_STUNDEN` | Wie viele Stunden vor der Prüfung An- und Abmeldung enden |
-| `PERSON`, `DEKAN`, `AMT` | Beispielpersonen |
+| `PERSON`, `DEKANE`, `AMT` | Beispielpersonen |
 | `STUDIENGAENGE` | Kürzel und Namen |
 | `WEG` | Welche Stellen ein Antrag durchläuft |
 | `FAECHER` | Nummer, Studiengang, Name, Prüfungsart, Belegungsarten, Termin, Voraussetzung |
@@ -55,6 +57,6 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 ## Noch offen
 
 - Aufbau der Prüfungsabmeldung (bisher ein Entwurf ohne Originalformular)
-- Muss der Studiendekan auch Abmeldungen unterschreiben? (bisher ja, änderbar in `WEG`)
+- Gehen Abmeldungen wirklich ohne Studiendekan direkt ans Prüfungsamt? (bisher ja, änderbar in `WEG`)
 - Zählt für die Frist das Absenden oder die Bestätigung? (bisher das Absenden)
 - Namen der sechs übrigen Formulare
