@@ -9,19 +9,20 @@ Studentisches Projekt, kein offizielles Angebot der Hochschule. Alle Personen, F
 ## Ablauf
 
 1. **Studierende** füllen das Formular aus. Fehler erscheinen direkt in der Zeile, fehlerhafte Anträge lassen sich nicht absenden.
-2. Der **Studiendekan des eigenen Studiengangs** bekommt jede Belegung und entscheidet je Fach. Ist ein Fach nicht in Ordnung, geht das ganze Formular mit Anmerkung zurück. Prüfungsabmeldungen überspringen diesen Schritt.
+2. Der **Studiendekan des eigenen Studiengangs** bekommt jede Belegung mit Pflicht- oder Wahlpflichtfächern und entscheidet je Fach. Zusatzfächer brauchen keine Genehmigung. Ist ein Fach nicht in Ordnung, geht das ganze Formular mit Anmerkung zurück. Prüfungsabmeldungen und Belegungen nur aus Zusatzfächern überspringen diesen Schritt.
 3. Das **Prüfungsamt** bestätigt endgültig. Erst dann ist der Antrag verbucht.
 
-Zurückgegebene Anträge lassen sich bearbeiten und erneut absenden. Schon genehmigte, unveränderte Fächer bleiben für den Dekan vorgemerkt.
+Zurückgegebene Anträge lassen sich eine Woche lang ab der Rückgabe bearbeiten und erneut absenden. Schon genehmigte, unveränderte Fächer bleiben für den Dekan vorgemerkt.
 
 Ziel ist, überflüssige Mehrarbeit zu vermeiden. Die Entscheidung bleibt bei den Menschen.
 
 ## Was das System prüft
 
 - **Person:** Name, Matrikelnummer (6 Ziffern, passend zum MIO-Konto), Kürzel des Studiengangs, Semester
-- **Belegungszeit:** eine Woche, beginnt drei Wochen nach Semesterstart (WiSe 2026/27: 19.10. bis 25.10.2026). Korrekturen zurückgegebener Anträge sind auch danach möglich.
+- **Belegungszeit:** eine Woche, beginnt drei Wochen nach Semesterstart (WiSe 2026/27: 19.10. bis 25.10.2026). Korrekturen zurückgegebener Anträge sind auch danach möglich, bis eine Woche nach der Rückgabe.
 - **Fach:** Fachnummer vorhanden, passt zum Studiengang, nicht doppelt. Belegungs- und Prüfungsart bieten nur an, was das Fach erlaubt.
-- **Zulässigkeit:** Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden, keine zwei Prüfungen gleichzeitig
+- **Zulässigkeit:** Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden
+- **Stundenplan:** keine zwei Vorlesungen gleichzeitig. Bei Wiederholungsprüfungen zählt die Vorlesung nicht.
 - **Abmeldung:** bis 24 Stunden vor der Prüfung und nur bei erstmaliger Anmeldung. Bei Wiederholungsprüfungen ist direkter Kontakt zum Prüfungsamt nötig.
 - **Vollständigkeit:** Pflichtangaben und Bestätigung. Ganz leere Zeilen sind in Ordnung.
 
@@ -44,11 +45,12 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 | --- | --- |
 | `SEMESTER` | Semesterstart und Belegungszeit |
 | `ABMELDUNG_STUNDEN` | Wie viele Stunden vor der Prüfung die Abmeldung endet |
+| `KORREKTUR_TAGE` | Wie lange ein zurückgegebener Antrag korrigiert werden darf |
 | `ZEIT` | Zeitpunkte für die Vorführung |
 | `PERSON`, `DEKANE`, `AMT` | Beispielpersonen |
 | `STUDIENGAENGE` | Kürzel und Namen |
 | `WEG` | Welche Stellen ein Antrag durchläuft |
-| `FAECHER` | Nummer, Studiengang, Name, Prüfungsarten, Belegungsarten, Termin, Voraussetzung |
+| `FAECHER` | Nummer, Studiengang, Name, Prüfungsarten, Belegungsarten, Vorlesungszeit, Prüfungstermin, Voraussetzung |
 | `BESTANDEN`, `ANGEMELDET`, `WIEDERHOLUNG` | Ausgangslage der Beispielperson |
 | `FORMULARE` | Die acht Formulare in der Übersicht |
 
@@ -56,7 +58,5 @@ Die Beispielanträge stehen in Abschnitt 2 unter `antraege`. Ändert ihr Fachnum
 
 ## Noch offen
 
-- Darf ein zurückgegebener Antrag nach Ende der Belegungszeit korrigiert werden? (bisher ja, ohne Enddatum)
-- Stehen die Prüfungstermine in der Belegungszeit schon fest? Sonst kann das System Terminkonflikte dann noch nicht prüfen.
-- Muss der Dekan auch Zusatzfächer genehmigen? (bisher ja, das Originalformular sieht dafür kein Feld vor)
+- Soll ein Stundenplankonflikt die Belegung verhindern oder nur warnen? (bisher verhindert er sie)
 - Prüfungen aus mehreren Teilprüfungen sind nur im Hinweistext erwähnt, noch nicht als Regel.
