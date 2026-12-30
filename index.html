@@ -171,6 +171,8 @@ input.nr{cursor:pointer}
 .bez small{display:block;font-size:12.5px;color:#555}
 #auswahl small{display:block;color:var(--rot);font-size:13px}
 #auswahl small.zeit{color:inherit}
+#auswahl .warnung,#treffer .warnung{color:var(--gelb);font-weight:600}
+#auswahl [aria-disabled=false]:hover .warnung,#auswahl .an .warnung{color:#fff}
 #auswahl p{padding:12px 14px}
 .papier td.weg{border:0;width:44px;padding:0 0 0 6px;background:none}
 .weg button{width:36px;height:36px;border:0;background:none;color:#666;display:grid;place-items:center}
@@ -566,7 +568,7 @@ const SEITEN = {
 
   antrag() {
     const a = finde(offenerAntrag), dran = a.stand === rolle, studi = rolle === 'studi', bel = a.art === 'belegung', korrigierbar = studi && a.stand === 'zurueck' && !verfallen(a);
-    const checks = ['Name, Matrikelnummer, Studiengang und Semester stimmen mit der Einschreibung überein', a.korrigiert && bel ? 'Korrektur eines Antrags, der in der Belegungszeit eingereicht wurde' : bel ? 'In der Belegungszeit eingereicht' : `Abmeldefrist eingehalten (${ABMELDUNG_STUNDEN} Stunden vor der Prüfung)`, ...(bel ? ['Fachnummern, Studiengang, Belegungsart und Prüfungsart passen zusammen', 'Keine doppelten Fächer, keine Überschneidung im Stundenplan, Voraussetzungen erfüllt'] : ['Anmeldung liegt vor, keine Wiederholungsprüfung']), ...(rolle === 'amt' && a.schritte.dekan ? [`Unterschrieben vom zuständigen Studiendekan (${a.person.studiengang}): ${dekanName(a)}`] : []), ...(bel && !wegVon(a).includes('dekan') ? ['Nur Zusatzfächer, keine Genehmigung des Studiendekans nötig'] : [])];
+    const checks = ['Name, Matrikelnummer, Studiengang und Semester stimmen mit der Einschreibung überein', a.korrigiert && bel ? 'Korrektur eines Antrags, der in der Belegungszeit eingereicht wurde' : bel ? 'In der Belegungszeit eingereicht' : `Abmeldefrist eingehalten (${ABMELDUNG_STUNDEN} Stunden vor der Prüfung)`, ...(bel ? ['Fachnummern, Studiengang, Belegungsart und Prüfungsart passen zusammen', 'Keine doppelten Fächer, Voraussetzungen erfüllt'] : ['Anmeldung liegt vor, keine Wiederholungsprüfung']), ...(rolle === 'amt' && a.schritte.dekan ? [`Unterschrieben vom zuständigen Studiendekan (${a.person.studiengang}): ${dekanName(a)}`] : []), ...(bel && !wegVon(a).includes('dekan') ? ['Nur Zusatzfächer, keine Genehmigung des Studiendekans nötig'] : [])];
     inhalt.innerHTML = `<button class="zurueck" data-reiter="${studi ? 'formulare' : 'eingang'}">‹ Zurück zur ${studi ? 'Formularübersicht' : 'Übersicht'}</button>
       <div class="ergebnis"><h2 id="antragtitel" tabindex="-1">${artname(a.art)}${studi ? '' : ' von ' + esc(a.person.name.split(', ').reverse().join(' '))}</h2>${verlauf(a)}${a.stand === 'zurueck' ? rueckgabeBox(a) : ''}
       ${studi ? '' : `<div class="checks"><b>Vom System geprüft</b><ul>${checks.map(c => `<li>${c}</li>`).join('')}</ul></div>`}</div>
@@ -628,12 +630,9 @@ function sperre(f) {
   if (f.voraus && !BESTANDEN.includes(f.voraus)) return `Zuerst muss ${fach(f.voraus).name} (${f.voraus}) bestanden sein.`;
   return '';
 }
-// Für Auswahlliste und Verzeichnis: zusätzlich, was mit den anderen Zeilen des Formulars nicht zusammenpasst
-function listensperre(f, drin) {
-  if (drin.includes(f.nr)) return 'Steht schon im Formular.';
-  const g = sperre(f); if (g) return g;
-  const k = stundenplankonflikt(f, drin.map(fach)); return k ? `Überschneidet sich im Stundenplan mit ${k.name}.` : '';
-}
+// Für Auswahlliste und Verzeichnis: gesperrte Fächer (rot) und Warnungen vor Überschneidungen im Stundenplan (gelb, weiter wählbar)
+const listensperre = (f, drin) => drin.includes(f.nr) ? 'Steht schon im Formular.' : sperre(f);
+const listenhinweis = (f, g, drin) => { const k = !g && stundenplankonflikt(f, drin.map(fach)); return g ? `<small>${g}</small>` : k ? `<small class="warnung">Überschneidet sich mit ${k.name}</small>` : ''; };
 // Gründe, aus denen eine Abmeldung hier nicht möglich ist: Die Zeile ist dann ausgegraut.
 function abmeldesperre(f) {
   if (wartet(f.nr)) return 'Ihre Abmeldung ist bereits in Bearbeitung.';
@@ -720,13 +719,13 @@ function pruefe(absenden) {
           const grund = sperre(f), konflikt = stundenplankonflikt(f, gesehen);
           if (gesehen.some(g => g.nr === nr)) { texte.push(`${f.name} steht schon weiter oben im Formular.`); fNr = true; }
           if (grund) { texte.push(`${f.name}: ${grund}`); fNr = true; }
-          else if (konflikt) { texte.push(`Stundenplankonflikt: Die Vorlesung ${f.name} (${planText(f)}) überschneidet sich mit ${konflikt.name} (${planText(konflikt)}).`); fNr = true; }
+          else if (konflikt) info = `Hinweis: Die Vorlesung ${f.name} (${planText(f)}) überschneidet sich mit ${konflikt.name} (${planText(konflikt)}). Sie können das Fach trotzdem belegen.`; // nur Warnung, die Entscheidung bleibt bei den Studierenden
           if (!sg.value) { texte.push('Bitte wählen Sie den Studiengang aus.'); fSg = true; }
           else if (sg.value !== f.sg) { texte.push(`Studiengang und Fachnummer passen nicht zusammen: ${f.name} gehört zu ${f.sg}, nicht zu ${sg.value}.`); fSg = true; }
           if (pflicht && bel && !bel.value) { texte.push('Bitte wählen Sie eine Belegungsart aus.'); fBel = true; }
           if (pflicht && part && !part.value) { texte.push('Bitte wählen Sie eine Prüfungsart aus (PL benotet, SL unbenotet).'); fArt = true; }
           if (tr.dataset.alt && tr.dataset.alt === stand(tr)) { // vom Dekan nicht genehmigt und noch unverändert
-            if (pflicht) { texte.push(`Studiendekan: ${tr.dataset.anmerkung}. Bitte ändern oder löschen Sie dieses Fach${zusatz ? '' : ' oder antworten Sie unter „Bemerkung“'}.`); fNr = true; } else info = 'Studiendekan: ' + tr.dataset.anmerkung;
+            if (pflicht) { texte.push(`Studiendekan: ${tr.dataset.anmerkung}. Bitte ändern oder löschen Sie dieses Fach${zusatz ? '' : ' oder antworten Sie unter „Bemerkung“'}.`); fNr = true; } else info = ['Studiendekan: ' + tr.dataset.anmerkung, info];
           }
           gesehen.push(f);
         }
@@ -774,7 +773,7 @@ let listenfeld = null, markiert = -1;
 function oeffneAuswahl(feld, q = '') {
   listenfeld = feld; markiert = -1; q = q.trim().toLowerCase();
   const drin = $$('.nr', inhalt).filter(i => i !== feld).map(i => i.value.trim()), l = FAECHER.filter(f => (f.name + ' ' + f.nr).toLowerCase().includes(q));
-  auswahl.innerHTML = l.map(f => { const g = listensperre(f, drin); return `<div role="option" id="o${f.nr}" data-nr="${f.nr}" aria-disabled="${!!g}" aria-selected="${feld.value.trim() === f.nr}"><span><b>${f.name}</b><small class="zeit">${planText(f)}</small>${g ? `<small>${g}</small>` : ''}</span><span>${f.sg}</span><span>${f.nr}</span></div>`; }).join('') || '<p>Kein Fach gefunden.</p>';
+  auswahl.innerHTML = l.map(f => { const g = listensperre(f, drin); return `<div role="option" id="o${f.nr}" data-nr="${f.nr}" aria-disabled="${!!g}" aria-selected="${feld.value.trim() === f.nr}"><span><b>${f.name}</b><small class="zeit">${planText(f)}</small>${listenhinweis(f, g, drin)}</span><span>${f.sg}</span><span>${f.nr}</span></div>`; }).join('') || '<p>Kein Fach gefunden.</p>';
   const r = feld.getBoundingClientRect(), unten = innerHeight - r.bottom - $('.demo').offsetHeight;
   auswahl.style.maxHeight = Math.min(330, Math.max(unten >= 260 || unten >= r.top ? unten : r.top, 150) - 12) + 'px'; // nie hinter die Vorführleiste
   auswahl.hidden = false; feld.setAttribute('aria-expanded', 'true');
@@ -796,7 +795,7 @@ function zeigeVerzeichnis() {
   const q = $('#suchfach').value.trim().toLowerCase(), sg = $('#suchsg').value, drin = $$('.nr', inhalt).map(i => i.value.trim());
   const l = FAECHER.filter(f => (!sg || f.sg === sg) && (f.nr + ' ' + f.name).toLowerCase().includes(q));
   $('#treffer').innerHTML = `<tr><th>Fach</th><th>Fach-Nr.</th><th>Studiengang</th><th>Vorlesung</th><th></th></tr>` + (l.map(f => { const g = listensperre(f, drin);
-    return `<tr class="${g ? 'zu' : ''}"><td><b>${f.name}</b>${g ? `<small>${g}</small>` : ''}</td><td>${f.nr}</td><td>${f.sg}</td><td>${planText(f)}</td><td>${g ? 'gesperrt' : `<button class="oeffnen" data-fach="${f.nr}">Wählen</button>`}</td></tr>`; }).join('') || '<tr><td colspan="5">Kein Fach gefunden.</td></tr>');
+    return `<tr class="${g ? 'zu' : ''}"><td><b>${f.name}</b>${listenhinweis(f, g, drin)}</td><td>${f.nr}</td><td>${f.sg}</td><td>${planText(f)}</td><td>${g ? 'gesperrt' : `<button class="oeffnen" data-fach="${f.nr}">Wählen</button>`}</td></tr>`; }).join('') || '<tr><td colspan="5">Kein Fach gefunden.</td></tr>');
 }
 function uebernehme(nr) {
   const frei = () => $$(`#${zieltabelle} .eintrag`).find(tr => !$('.nr', tr).value.trim());
@@ -829,7 +828,7 @@ const BEISPIELE = {
     ['Falsche Fachnummer', () => fuelle([['29999', 'W']])],
     ['Falsche Matrikelnummer', () => fuelle([['20101', 'SpezM']], { matrikel: '123465' })],
     ['Falscher Studiengang', () => fuelle([['20101', 'SpezM'], ['28201', 'W', '', 'HF']], { studiengang: 'IP' })],
-    ['Stundenplankonflikt', () => fuelle([['20101', 'SpezM'], ['20112', 'W']])],
+    ['Stundenplan-Warnung', () => fuelle([['20101', 'SpezM'], ['20112', 'W']])],
     ['Voraussetzung fehlt', () => fuelle([['20115', 'P']])]
   ],
   abmeldung: [

@@ -22,7 +22,7 @@ Ziel ist, überflüssige Mehrarbeit zu vermeiden. Die Entscheidung bleibt bei de
 - **Belegungszeit:** eine Woche, beginnt drei Wochen nach Semesterstart (WiSe 2026/27: 19.10. bis 25.10.2026). Korrekturen zurückgegebener Anträge sind auch danach möglich, bis eine Woche nach der Rückgabe.
 - **Fach:** Fachnummer vorhanden, passt zum Studiengang, nicht doppelt. Belegungs- und Prüfungsart bieten nur an, was das Fach erlaubt.
 - **Zulässigkeit:** Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden
-- **Stundenplan:** keine zwei Vorlesungen gleichzeitig. Bei Wiederholungsprüfungen zählt die Vorlesung nicht.
+- **Stundenplan (nur Warnung):** Überschneiden sich zwei Vorlesungen, erscheint ein Hinweis. Belegen ist trotzdem möglich, die Entscheidung bleibt bei den Studierenden. Bei Wiederholungsprüfungen zählt die Vorlesung nicht.
 - **Abmeldung:** bis 24 Stunden vor der Prüfung und nur bei erstmaliger Anmeldung. Bei Wiederholungsprüfungen ist direkter Kontakt zum Prüfungsamt nötig.
 - **Vollständigkeit:** Pflichtangaben und Bestätigung. Ganz leere Zeilen sind in Ordnung.
 
@@ -56,7 +56,6 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 
 Die Beispielanträge stehen in Abschnitt 2 unter `antraege`. Ändert ihr Fachnummern oder Termine, passt auch die Beispiele in Abschnitt 5 an.
 
-## Noch offen
+## Bewusst nicht umgesetzt
 
-- Soll ein Stundenplankonflikt die Belegung verhindern oder nur warnen? (bisher verhindert er sie)
-- Prüfungen aus mehreren Teilprüfungen sind nur im Hinweistext erwähnt, noch nicht als Regel.
+- Teilprüfungen: Es gibt Fächer mit mehreren Teilprüfungen. Die Regel dazu steht im Hinweistext der Abmeldung, der Prototyp zeigt aber kein Beispiel.
