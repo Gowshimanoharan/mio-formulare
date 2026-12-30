@@ -8,23 +8,22 @@ Studentisches Projekt, kein offizielles Angebot der Hochschule. Alle Personen, F
 
 ## Ablauf
 
-1. **Studierende** füllen das Formular aus. Fehler erscheinen direkt in der Zeile, fehlerhafte Anträge werden nicht weitergeleitet.
-2. Der **Studiendekan des eigenen Studiengangs** bekommt jede Belegung in seinem eigenen Bereich und unterschreibt. Das gilt ausnahmslos, auch für Fächer aus anderen Studiengängen. Prüfungsabmeldungen überspringen diesen Schritt.
-3. Das **Prüfungsamt** bekommt den geprüften und unterschriebenen Antrag und bestätigt endgültig. Erst dann ist er verbucht.
+1. **Studierende** füllen das Formular aus. Fehler erscheinen direkt in der Zeile, fehlerhafte Anträge lassen sich nicht absenden.
+2. Der **Studiendekan des eigenen Studiengangs** bekommt jede Belegung und entscheidet je Fach. Ist ein Fach nicht in Ordnung, geht das ganze Formular mit Anmerkung zurück. Prüfungsabmeldungen überspringen diesen Schritt.
+3. Das **Prüfungsamt** bestätigt endgültig. Erst dann ist der Antrag verbucht.
 
-Studiendekan und Prüfungsamt können einen Antrag mit Begründung zurückgeben. Studierende sehen den Stand unter „Meine Anträge“.
+Zurückgegebene Anträge lassen sich bearbeiten und erneut absenden. Schon genehmigte, unveränderte Fächer bleiben für den Dekan vorgemerkt.
 
 Ziel ist, überflüssige Mehrarbeit zu vermeiden. Die Entscheidung bleibt bei den Menschen.
-
-Ausfüllbar sind „Belegung / Prüfungsanmeldung“ und „Prüfungsabmeldung“.
 
 ## Was das System prüft
 
 - **Person:** Name, Matrikelnummer (6 Ziffern, passend zum MIO-Konto), Kürzel des Studiengangs, Semester
-- **Fach:** Fachnummer (5 Ziffern, vorhanden), passt zum Studiengang, erlaubte Belegungsart, nicht doppelt
-- **Zulässigkeit:** Frist, richtiges Semester, Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden
-- **Termine:** keine zwei Prüfungen gleichzeitig
-- **Vollständigkeit:** Pflichtangaben und Bestätigung
+- **Belegungszeit:** eine Woche, beginnt drei Wochen nach Semesterstart (WiSe 2026/27: 19.10. bis 25.10.2026). Korrekturen zurückgegebener Anträge sind auch danach möglich.
+- **Fach:** Fachnummer vorhanden, passt zum Studiengang, nicht doppelt. Belegungs- und Prüfungsart bieten nur an, was das Fach erlaubt.
+- **Zulässigkeit:** Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden, keine zwei Prüfungen gleichzeitig
+- **Abmeldung:** bis 24 Stunden vor der Prüfung und nur bei erstmaliger Anmeldung. Bei Wiederholungsprüfungen ist direkter Kontakt zum Prüfungsamt nötig.
+- **Vollständigkeit:** Pflichtangaben und Bestätigung. Ganz leere Zeilen sind in Ordnung.
 
 ## Vorführen
 
@@ -33,8 +32,8 @@ Die dunkle Leiste unten gehört nicht zum Portal.
 - **Studierende / Studiendekan / Prüfungsamt:** wechselt die Ansicht. Die Zahl zeigt, wie viele Anträge dort warten.
 - **Gelber Knopf „Weiter“:** folgt dem abgesendeten Antrag zur nächsten Stelle
 - **Dekan für …:** zeigt den Bereich der einzelnen Studiengänge (nur in der Ansicht Studiendekan)
-- **Simulierte Zeit:** verändert die Uhrzeit, um Fristen ablaufen zu lassen
-- **Beispiel-Knöpfe:** füllen das geöffnete Formular aus, z. B. „Zu spät“ oder „Falsche Matrikelnummer“
+- **Belegungszeit / Prüfungszeit:** springt zum 21.10.2026 oder 25.01.2027. Das Datum lässt sich auch frei einstellen.
+- **Beispiel-Knöpfe:** füllen das geöffnete Formular aus und stellen die passende Zeit ein
 - **Neu starten:** setzt alles zurück, ebenso wie Neuladen der Seite
 
 ## Etwas ändern
@@ -43,20 +42,21 @@ Alles steht in `index.html`. Texte, Fächer und Fristen liegen im Abschnitt „1
 
 | Name | Was es festlegt |
 | --- | --- |
-| `START_ZEIT` | Uhrzeit, mit der die Vorführung beginnt |
-| `FRIST_STUNDEN` | Wie viele Stunden vor der Prüfung An- und Abmeldung enden |
+| `SEMESTER` | Semesterstart und Belegungszeit |
+| `ABMELDUNG_STUNDEN` | Wie viele Stunden vor der Prüfung die Abmeldung endet |
+| `ZEIT` | Zeitpunkte für die Vorführung |
 | `PERSON`, `DEKANE`, `AMT` | Beispielpersonen |
 | `STUDIENGAENGE` | Kürzel und Namen |
 | `WEG` | Welche Stellen ein Antrag durchläuft |
-| `FAECHER` | Nummer, Studiengang, Name, Prüfungsart, Belegungsarten, Termin, Voraussetzung |
-| `BESTANDEN`, `ANGEMELDET` | Ausgangslage der Beispielperson |
+| `FAECHER` | Nummer, Studiengang, Name, Prüfungsarten, Belegungsarten, Termin, Voraussetzung |
+| `BESTANDEN`, `ANGEMELDET`, `WIEDERHOLUNG` | Ausgangslage der Beispielperson |
 | `FORMULARE` | Die acht Formulare in der Übersicht |
 
-Ändert ihr Fachnummern oder Termine, passt auch die Beispiele in Abschnitt 5 an.
+Die Beispielanträge stehen in Abschnitt 2 unter `antraege`. Ändert ihr Fachnummern oder Termine, passt auch die Beispiele in Abschnitt 5 an.
 
 ## Noch offen
 
-- Aufbau der Prüfungsabmeldung (bisher ein Entwurf ohne Originalformular)
-- Gehen Abmeldungen wirklich ohne Studiendekan direkt ans Prüfungsamt? (bisher ja, änderbar in `WEG`)
-- Zählt für die Frist das Absenden oder die Bestätigung? (bisher das Absenden)
-- Namen der sechs übrigen Formulare
+- Darf ein zurückgegebener Antrag nach Ende der Belegungszeit korrigiert werden? (bisher ja, ohne Enddatum)
+- Stehen die Prüfungstermine in der Belegungszeit schon fest? Sonst kann das System Terminkonflikte dann noch nicht prüfen.
+- Muss der Dekan auch Zusatzfächer genehmigen? (bisher ja, das Originalformular sieht dafür kein Feld vor)
+- Prüfungen aus mehreren Teilprüfungen sind nur im Hinweistext erwähnt, noch nicht als Regel.

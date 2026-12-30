@@ -65,6 +65,7 @@ h1{font-size:34px;line-height:1.35}
 .karte:hover .name,.karte:focus-visible .name{transform:translateY(38px)}
 .karte.aktiv .blatt{border:2px solid var(--blau)}
 .karte.aktiv .name{color:var(--dunkel);text-decoration:underline}
+.karte small{display:inline-block;width:100%;text-decoration:none}
 @media(max-width:900px){.formulare{grid-template-columns:repeat(2,minmax(0,190px))}}
 
 /* ---------- Seite 2: Formular als Papierblatt ---------- */
@@ -100,6 +101,7 @@ h1{font-size:34px;line-height:1.35}
 .knopf:hover{background:var(--dunkel)}
 .fuss{border-top:1px solid #000;margin-top:26px;padding-top:10px;font-size:13px}
 .kasten{padding:14px 16px;border:2px solid;margin:0 0 18px;font-weight:700}
+.kasten p{font-weight:400;color:var(--text);margin:4px 0 0}
 .kasten.fehler{color:var(--rot);background:var(--rotbg)}
 .semfehler{margin:-4px 0 12px;font-size:14px;color:var(--rot);font-weight:700}
 .semfehler:empty{display:none}
@@ -109,18 +111,19 @@ h1{font-size:34px;line-height:1.35}
 
 /* ---------- Anträge: Stand, Verlauf, Unterschrift ---------- */
 .ergebnis{max-width:1080px;margin:8px auto 24px}
-.stand{padding:16px 22px;border:2px solid;outline-offset:3px}
-.stand h2+p{max-width:none}.stand p{color:var(--text)}
-.stand.ok{background:var(--gruenbg)}.stand.warte{background:var(--gelbbg)}.stand.nein{background:var(--rotbg)}
 .ok{color:var(--gruen)}.warte{color:var(--gelb)}.nein{color:var(--rot)}
 td.ok,td.warte,td.nein{font-weight:600}
-.verlauf{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
-.verlauf li{flex:1 1 220px;background:var(--grau);border-top:6px solid #bbb;padding:10px 14px;color:#555}
-.verlauf b,.verlauf span{display:block}
+.verlauf{list-style:none;display:flex;margin:14px 0 0;padding:0}
+.verlauf li{flex:1 1 0;display:flex;align-items:center;gap:12px;padding:14px 26px 14px 38px;margin-left:-14px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.verlauf li:first-child{margin-left:0;padding-left:18px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.verlauf i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:2px solid}
+.verlauf b,.verlauf span{display:block;line-height:1.35}
 .verlauf span{font-size:14px}
-.verlauf .fertig{border-color:var(--gruen);color:var(--text)}
-.verlauf .dran{border-color:#d99a00;color:var(--text);background:var(--gelbbg)}
-.verlauf .stopp{border-color:var(--rot);color:var(--rot)}
+.verlauf .fertig{background:#cfe8d7}.verlauf .fertig i{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.verlauf .dran{background:#ffdf94}.verlauf .dran i{background:#fff;border-color:var(--gelb);color:var(--gelb)}.verlauf .dran span{font-weight:700}
+.verlauf .offen{background:#e9e9e9;color:#555}.verlauf .offen b{font-weight:400}.verlauf .offen i{border-style:dashed}
+.verlauf .stopp{background:#f6cccc}.verlauf .stopp i{background:var(--rot);border-color:var(--rot);color:#fff}
+.verlauf+.kasten{margin-top:18px}
 .checks{margin-top:18px}
 .checks ul{margin:4px 0 0;padding:0;list-style:none}
 .checks li::before{content:"✓";color:var(--gruen);font-weight:700;margin-right:10px}
@@ -136,14 +139,54 @@ td.ok,td.warte,td.nein{font-weight:600}
 .merk{background:var(--gelbbg);color:var(--gelb);font-weight:700;font-size:13px;padding:1px 5px}
 .leer{margin-top:20px!important;color:#555}
 
-/* ---------- Fachverzeichnis ---------- */
+.haken{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gruen);color:#fff;font-style:normal;font-size:14px;font-weight:700;flex:none}
+.erfolg{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--gruen);font-weight:600}
+.unterreiter{display:flex;gap:6px 26px;flex-wrap:wrap;margin-top:8px;border-bottom:1px solid var(--zart)}
+.unterreiter button{background:none;border:0;border-bottom:4px solid transparent;min-height:44px;padding:0 2px}
+.unterreiter button:hover{border-color:#bbb}
+.unterreiter button[aria-pressed=true]{border-color:var(--blau);color:var(--dunkel);font-weight:600}
+.filter{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.filter label{flex:0 1 210px}
+.filter input,.filter select{display:block;width:100%;height:42px;border:1px solid var(--linie);padding:0 10px;font-size:15px;background-color:#fff}
+.urteil{display:flex;gap:6px}
+.urteil button{width:44px;height:36px;border:1px solid #777;background:#fff;font-weight:700;font-size:16px}
+.urteil .ja:hover{background:#dff0e4}.urteil .no:hover{background:#f9dede}
+.urteil .ja[aria-pressed=true]{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.urteil .no[aria-pressed=true]{background:var(--rot);border-color:var(--rot);color:#fff}
+.dekanbem{width:100%;height:36px;border:1px solid var(--linie);padding:0 6px;font-size:14px}
+.abgelehnt td{background:var(--rotbg)!important}
+.unten{margin-top:20px}
+.gesperrt td{background:#ededed;color:#666}
+.gesperrt input{cursor:not-allowed}
+
+/* ---------- Pfeil an allen Auswahlfeldern, Auswahlliste der Fachnummer ---------- */
+select,input.nr{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%23333' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.5 3.5-4 3.5 4M2.5 11.5l3.5 4 3.5-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:10px 15px!important;padding-right:24px!important}
+input.nr{cursor:pointer}
+#auswahl{position:absolute;z-index:15;width:min(560px,calc(100vw - 16px));max-height:330px;overflow-y:auto;background:#fff;border:1px solid var(--linie);box-shadow:0 10px 30px #0004;font:15px/1.35 Arial,Helvetica,sans-serif}
+#auswahl [role=option]{display:grid;grid-template-columns:1fr 34px 56px;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--zart);cursor:pointer}
+#auswahl b{font-weight:400}
+#auswahl [aria-selected=true]{background:#e6effa}#auswahl [aria-selected=true] b{font-weight:700}
+#auswahl [aria-disabled=false]:hover,#auswahl .an{background:var(--blau);color:#fff}
+#auswahl [aria-disabled=true]{background:var(--grau);color:#666;cursor:not-allowed}
+#auswahl small{display:block;color:var(--rot);font-size:13px}
+#auswahl p{padding:12px 14px}
+.papier td.weg{border:0;width:44px;padding:0 0 0 6px;background:none}
+.weg button{width:36px;height:36px;border:0;background:none;color:#666;display:grid;place-items:center}
+.weg button:hover{background:var(--rotbg);color:var(--rot)}
+.weg svg{width:18px;height:18px}
+.plus:disabled{color:#767676;text-decoration:none;cursor:default}
+
+/* ---------- Fachverzeichnis: Kopf bleibt stehen, nur die Liste scrollt ---------- */
+dialog[open]{display:flex;flex-direction:column}
+.vliste{overflow:auto;margin-top:14px;border-top:1px solid var(--linie)}
+.vliste .liste{margin-top:0}
 dialog{border:1px solid var(--linie);padding:24px 28px;width:min(980px,94vw);max-height:84vh;color:var(--text)}
 dialog::backdrop{background:#0008}
 .vkopf{display:flex;justify-content:space-between;align-items:center}
 .vsuche{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px}
 .vsuche label{flex:1 1 220px}
 .vsuche input,.vsuche select{display:block;width:100%;height:42px;border:1px solid var(--linie);padding:0 10px;font-size:16px;background:#fff}
-#treffer td{font-size:15px}#treffer th{font-size:15px;white-space:nowrap}#treffer td:nth-child(4){white-space:nowrap}
+#treffer td{font-size:15px}#treffer th{font-size:15px;white-space:nowrap}#treffer th{position:sticky;top:0}#treffer td:nth-child(4){white-space:nowrap}
 #treffer .zu{background:var(--grau);color:#555}
 #treffer small{display:block;color:var(--rot);font-size:13px}
 
@@ -157,8 +200,10 @@ dialog::backdrop{background:#0008}
 .demo button[aria-pressed=true]{background:#fff;color:#000;font-weight:600}
 .zahl{background:#c4411a;color:#fff;border-radius:10px;padding:1px 7px;margin-left:7px;font-size:13px;font-weight:700}
 .demo div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.hinweis{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--dunkel);color:#fff;padding:12px 20px;z-index:30;max-width:90vw;box-shadow:0 6px 20px #0004}
-@media(max-width:700px){.kopf,main{padding-left:14px;padding-right:14px}.inhalt{padding:18px 14px 30px}.papier{padding:22px 14px}.rolle table{min-width:760px}.rolle.schmal table{min-width:0}.demo{padding:10px 14px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.demo>*{flex:none}.demo div{flex-wrap:nowrap}body{padding-bottom:90px}}
+.hinweis.gut{background:#fff;color:var(--text);border:1px solid var(--gruen)}
+.hinweis button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;padding:0 0 0 10px}
+.hinweis{display:flex;align-items:center;gap:10px;position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--dunkel);color:#fff;padding:12px 20px;z-index:30;max-width:90vw;box-shadow:0 6px 20px #0004}
+@media(max-width:700px){.verlauf{flex-direction:column;gap:4px}.verlauf li,.verlauf li:first-child{clip-path:none;margin:0;padding:12px 14px}.kopf,main{padding-left:14px;padding-right:14px}.inhalt{padding:18px 14px 30px}.papier{padding:22px 14px}.rolle table{min-width:760px}.rolle.schmal table{min-width:0}.demo{padding:10px 14px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.demo>*{flex:none}.demo div{flex-wrap:nowrap}body{padding-bottom:90px}}
 </style>
 </head>
 <body>
@@ -204,23 +249,27 @@ dialog::backdrop{background:#0008}
   <label id="dekanwahl" hidden>Dekan für <select id="dekanvon"></select></label>
   <div id="folge"></div>
   <label>Simulierte Zeit <input type="datetime-local" id="zeit"></label>
+  <div><button data-zeit="belegung">Belegungszeit</button><button data-zeit="pruefung">Prüfungszeit</button></div>
   <button data-neustart>Neu starten</button>
   <div id="beispiele"></div>
 </aside>
 <dialog id="verzeichnis" aria-labelledby="vtitel">
   <div class="vkopf"><h2 id="vtitel">Fachverzeichnis</h2><button class="oeffnen" data-zu>Schließen</button></div>
   <div class="vsuche"><label>Fach oder Nummer suchen<input id="suchfach" type="search" autocomplete="off"></label><label>Studiengang<select id="suchsg"></select></label></div>
-  <div class="rolle"><table class="liste" id="treffer"></table></div>
+  <div class="vliste"><table class="liste" id="treffer"></table></div>
 </dialog>
+<div id="auswahl" role="listbox" aria-label="Fächer" hidden></div>
 <div class="hinweis" id="hinweis" role="status" hidden></div>
 
 <script>
 /* =====================================================================
    1. INHALTE UND REGELN: hier ändert das Team Texte, Fächer und Fristen
    ===================================================================== */
-const START_ZEIT = '2027-01-25T10:00';  // Zeit, mit der die Vorführung beginnt
-const FRIST_STUNDEN = 24;               // An- und Abmeldung bis so viele Stunden vor der Prüfung
+// Belegungsfenster: öffnet drei Wochen nach Semesterstart (28.09.2026) und ist eine Woche offen
+const SEMESTER = { name: 'Wintersemester 2026/27', start: '2026-09-28T00:00', belegungVon: '2026-10-19T00:00', belegungBis: '2026-10-25T23:59' };
+const ABMELDUNG_STUNDEN = 24;           // Abmeldung bis so viele Stunden vor der Prüfung
 const PRUEFUNG_MINUTEN = 90;            // Prüfungen, die näher beieinander liegen, gelten als Terminkonflikt
+const ZEIT = { belegung: '2026-10-21T10:00', zu: '2026-10-28T10:00', pruefung: '2027-01-25T10:00' }; // Zeitpunkte für die Vorführung
 const PERSON = { name: 'Mustermann, Alex', matrikel: '123456', studiengang: 'HF', semester: '2' }; // Daten im MIO-Konto
 const AMT = 'Sam Muster';
 const STUDIENGAENGE = { HF: 'Human Factors', IP: 'Ingenieurpsychologie', MD: 'Mediendesign', WI: 'Wirtschaftsinformatik' };
@@ -232,36 +281,38 @@ const DEKANE = { HF: 'Prof. Dr. Robin Beispiel', IP: 'Prof. Dr. Luca Probe', MD:
 const WEG = { belegung: ['dekan', 'amt'], abmeldung: ['amt'] };
 
 // Fächer (alle Nummern und Termine sind erfunden)
-// Nummer, Studiengang, Name, Prüfungsart, erlaubte Belegungsarten (erste = Vorschlag), Prüfungstermin ('' = keine Prüfung in diesem Semester), Voraussetzung
+// Nummer, Studiengang, Name, mögliche Prüfungsarten, mögliche Belegungsarten, Prüfungstermin ('' = keine Prüfung in diesem Semester), Voraussetzung
 const FAECHER = [
-  ['20101', 'HF', 'Usability Engineering',             'PL', 'SpezM W',  '2027-02-01T09:00'],
-  ['20102', 'HF', 'Arbeitspsychologie',                'PL', 'W WahlM',  '2027-02-03T11:00'],
-  ['20103', 'HF', 'Digitale Intelligenz',              'PL', 'P',        '2027-01-26T09:00'],
-  ['20104', 'HF', 'Forschungsmethoden',                'PL', 'P',        '2027-01-29T14:00'],
-  ['20105', 'HF', 'Mensch-Roboter-Interaktion',        'PL', 'SpezM W',  '2027-01-26T08:00'],
-  ['20106', 'HF', 'Projektmanagement',                 'SL', 'P',        '2027-02-05T10:00'],
-  ['20107', 'HF', 'Statistik 1',                       'PL', 'P',        '2027-02-02T09:00'],
-  ['20108', 'HF', 'Statistik 2',                       'PL', 'P',        '2027-02-10T09:00', '20107'],
-  ['20109', 'HF', 'Ergonomie und Arbeitsplatzgestaltung', 'PL', 'SpezM W', '2027-02-08T10:00'],
-  ['20110', 'HF', 'Eye-Tracking in der Praxis',        'SL', 'W WahlM',  '2027-02-04T14:00'],
-  ['20111', 'HF', 'Barrierefreie Gestaltung',          'PL', 'W WahlM',  '2027-02-09T13:00'],
-  ['20112', 'HF', 'Mobile Anwendungen gestalten',      'PL', 'SpezM W',  '2027-02-01T09:30'],
-  ['20113', 'HF', 'Sicherheit und menschliche Fehler', 'PL', 'SpezM W',  '2027-02-11T09:00'],
-  ['20114', 'HF', 'Virtuelle Realität',                'PL', 'SpezM W',  ''],
-  ['20115', 'HF', 'Masterseminar',                     'SL', 'P',        '2027-02-12T10:00', '20104'],
-  ['28201', 'IP', 'Organisationspsychologie',          'PL', 'W WahlM',  '2027-02-04T09:00'],
-  ['28202', 'IP', 'Kognitionspsychologie',             'PL', 'W WahlM',  '2027-02-08T14:00'],
-  ['28203', 'IP', 'Psychologische Diagnostik',         'PL', 'WahlM',    '2027-02-10T13:00'],
-  ['28204', 'IP', 'Gesprächsführung',                  'SL', 'W WahlM',  '2027-01-26T09:30'],
-  ['31001', 'MD', 'Interaktive Prototypen',            'SL', 'WahlM',    '2027-02-05T14:00'],
-  ['31002', 'MD', 'Informationsvisualisierung',        'PL', 'W WahlM',  '2027-02-09T09:00'],
-  ['31003', 'MD', 'Typografie für Bildschirme',        'SL', 'WahlM',    '2027-02-11T14:00'],
-  ['45001', 'WI', 'Prozessautomatisierung',            'PL', 'W WahlM',  '2027-02-03T14:00'],
-  ['45002', 'WI', 'Datenschutz und IT-Recht',          'PL', 'WahlM',    '2027-02-12T13:00']
-].map(([nr, sg, name, art, bel, termin, voraus]) => ({ nr, sg, name, art, bel: bel.split(' '), termin, voraus }));
+  ['20101', 'HF', 'Usability Engineering',             'PL',    'SpezM W',  '2027-02-01T09:00'],
+  ['20102', 'HF', 'Arbeitspsychologie',                'PL',    'W WahlM',  '2027-02-03T11:00'],
+  ['20103', 'HF', 'Digitale Intelligenz',              'PL',    'P',        '2027-01-26T09:00'],
+  ['20104', 'HF', 'Forschungsmethoden',                'PL',    'P',        '2027-01-29T14:00'],
+  ['20105', 'HF', 'Mensch-Roboter-Interaktion',        'PL',    'SpezM W',  '2027-01-26T14:00'],
+  ['20106', 'HF', 'Projektmanagement',                 'SL',    'P',        '2027-02-05T10:00'],
+  ['20107', 'HF', 'Statistik 1',                       'PL',    'P',        '2027-02-02T09:00'],
+  ['20108', 'HF', 'Statistik 2',                       'PL',    'P',        '2027-02-10T09:00', '20107'],
+  ['20109', 'HF', 'Ergonomie und Arbeitsplatzgestaltung', 'PL', 'SpezM W',  '2027-02-08T10:00'],
+  ['20110', 'HF', 'Eye-Tracking in der Praxis',        'PL SL', 'W WahlM',  '2027-02-04T14:00'],
+  ['20111', 'HF', 'Barrierefreie Gestaltung',          'PL SL', 'W WahlM',  '2027-02-09T13:00'],
+  ['20112', 'HF', 'Mobile Anwendungen gestalten',      'PL',    'SpezM W',  '2027-02-01T09:30'],
+  ['20113', 'HF', 'Sicherheit und menschliche Fehler', 'PL',    'SpezM W',  '2027-02-11T09:00'],
+  ['20114', 'HF', 'Virtuelle Realität',                'PL',    'SpezM W',  ''],
+  ['20115', 'HF', 'Masterseminar',                     'SL',    'P',        '2027-02-12T10:00', '20104'],
+  ['28201', 'IP', 'Organisationspsychologie',          'PL',    'W WahlM',  '2027-02-04T09:00'],
+  ['28202', 'IP', 'Kognitionspsychologie',             'PL',    'W WahlM',  '2027-02-08T14:00'],
+  ['28203', 'IP', 'Psychologische Diagnostik',         'PL',    'WahlM',    '2027-02-10T13:00'],
+  ['28204', 'IP', 'Gesprächsführung',                  'SL',    'W WahlM',  '2027-01-28T09:30'],
+  ['31001', 'MD', 'Interaktive Prototypen',            'PL SL', 'WahlM',    '2027-02-05T14:00'],
+  ['31002', 'MD', 'Informationsvisualisierung',        'PL',    'W WahlM',  '2027-02-09T09:00'],
+  ['31003', 'MD', 'Typografie für Bildschirme',        'SL',    'WahlM',    '2027-02-11T14:00'],
+  ['45001', 'WI', 'Prozessautomatisierung',            'PL SL', 'W WahlM',  '2027-02-03T14:00'],
+  ['45002', 'WI', 'Datenschutz und IT-Recht',          'PL',    'WahlM',    '2027-02-12T13:00']
+].map(([nr, sg, name, art, bel, termin, voraus]) => ({ nr, sg, name, art: art.split(' '), bel: bel.split(' '), termin, voraus }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'de')); // Listen sind alphabetisch nach Namen sortiert
 
-const BESTANDEN = ['20107'];                    // von der Beispielperson schon bestanden
-const ANGEMELDET = ['20103', '20104', '20106']; // schon verbuchte Prüfungen der Beispielperson
+const BESTANDEN = ['20107'];                             // von der Beispielperson schon bestanden
+const ANGEMELDET = ['20103', '20104', '20106', '20111']; // schon verbuchte Prüfungen der Beispielperson
+const WIEDERHOLUNG = ['20111'];                          // davon Wiederholungsprüfungen (Abmeldung nur direkt beim Prüfungsamt)
 
 const REITER = [
   ['studiengaenge', 'Meine Studiengänge'], ['dokumente', 'Dokumente und Bilder'], ['kontakt', 'Kontaktdaten'],
@@ -270,18 +321,16 @@ const REITER = [
 
 // Die drei Ansichten der Vorführung
 const ROLLEN = {
-  studi: { knopf: 'Studierende', balken: 'Rückgemeldet für Wintersemester 2026/27', person: 'Personendaten: ' + PERSON.name },
-  dekan: { knopf: 'Studiendekan', balken: 'Bereich Studiendekan', offen: 'Zur Unterschrift', fertig: 'Bearbeitet',
-    text: 'Diese Anträge hat das System bereits geprüft. Fehlerhafte Anträge kommen hier nicht an.', aktion: 'Unterschreiben und weiterleiten' },
-  amt: { knopf: 'Prüfungsamt', balken: 'Bereich Prüfungsamt', person: 'Angemeldet: ' + AMT, offen: 'Zur Bestätigung', fertig: 'Bearbeitet',
-    text: 'Diese Anträge sind geprüft, Belegungen sind bereits vom Studiendekan unterschrieben. Es fehlt nur noch Ihre Bestätigung.', aktion: 'Endgültig bestätigen' }
+  studi: { knopf: 'Studierende', balken: 'Rückgemeldet für ' + SEMESTER.name, person: 'Personendaten: ' + PERSON.name },
+  dekan: { knopf: 'Studiendekan', balken: 'Bereich Studiendekan', offen: 'Zur Unterschrift', fertig: 'Bearbeitet' },
+  amt: { knopf: 'Prüfungsamt', balken: 'Bereich Prüfungsamt', person: 'Angemeldet: ' + AMT, offen: 'Zur Bestätigung', fertig: 'Bearbeitet' }
 };
 
 // Übersicht. "ziel" macht ein Formular anklickbar. "bild" bestimmt die Vorschau:
 // z = Textzeilen, t = Tabelle (Zeilen x Spalten), f = Eingabefelder, u = Unterschrift
 const FORMULARE = [
   { name: 'Belegung / Prüfungsanmeldung', ziel: 'belegung',  bild: ['t2x4', 'z4', 't6x6', 'z2', 't3x5', 'u'] },
-  { name: 'Prüfungsabmeldung',            ziel: 'abmeldung', bild: ['t2x4', 'z3', 't5x5', 'z2', 'u'] },
+  { name: 'Prüfungsabmeldung',            ziel: 'abmeldung', bild: ['t2x4', 'z5', 't6x5', 'z1', 'u'] },
   { name: 'Rücktritt wegen Krankheit',    bild: ['f3', 'z3', 'f2', 'z4', 'u'] },
   { name: 'Anerkennung von Leistungen',   bild: ['t2x4', 'z2', 't8x4', 'u'] },
   { name: 'Verlängerung der Bearbeitungszeit', bild: ['f4', 'z5', 'f1', 'u'] },
@@ -294,35 +343,62 @@ const FORMULARE = [
    2. HILFEN
    ===================================================================== */
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const inhalt = $('#inhalt'), zeitfeld = $('#zeit'), verzeichnis = $('#verzeichnis');
+const inhalt = $('#inhalt'), zeitfeld = $('#zeit'), verzeichnis = $('#verzeichnis'), auswahl = $('#auswahl');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const jetzt = () => new Date(zeitfeld.value || START_ZEIT);
-const datum = d => d.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).replace('.,', ',') + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
-const frist = f => new Date(new Date(f.termin) - FRIST_STUNDEN * 36e5);
-const zuSpaet = f => jetzt() > frist(f);
+const jetzt = () => new Date(zeitfeld.value || ZEIT.belegung);
+const zwei = n => String(n).padStart(2, '0');
+const tag = d => `${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.${d.getFullYear()}`;
+const datum = d => `${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]}, ${tag(d)}, ${zwei(d.getHours())}:${zwei(d.getMinutes())} Uhr`;
+const fensterVon = new Date(SEMESTER.belegungVon), fensterBis = new Date(SEMESTER.belegungBis);
+const fensterOffen = () => jetzt() >= fensterVon && jetzt() <= new Date(+fensterBis + 59999);
+const fensterText = () => jetzt() < fensterVon ? `Das Belegungsfenster öffnet am ${tag(fensterVon)}.` : `Anmeldefrist abgelaufen am ${datum(fensterBis)}.`;
+const frist = f => new Date(new Date(f.termin) - ABMELDUNG_STUNDEN * 36e5);
 const fach = nr => FAECHER.find(f => f.nr === nr);
 const artname = a => a === 'belegung' ? 'Belegung / Prüfungsanmeldung' : 'Prüfungsabmeldung';
-let hinweisTimer;
-function zeigeHinweis(t) { const h = $('#hinweis'); h.textContent = t; h.hidden = false; clearTimeout(hinweisTimer); hinweisTimer = setTimeout(() => h.hidden = true, 2600); }
+const semesterVon = d => d >= new Date(SEMESTER.start) ? SEMESTER.name : 'Sommersemester 2026';
+let hinweisTimer, rueckgaengig;
+function zeigeHinweis(t, { ok, zurueck } = {}) { // ok = kleiner grüner Haken, zurueck = Funktion für "Rückgängig"
+  const h = $('#hinweis'); rueckgaengig = zurueck;
+  h.innerHTML = `${ok ? '<i class="haken" aria-hidden="true">✓</i>' : ''}<span>${esc(t)}</span>${zurueck ? '<button data-rueckgaengig>Rückgängig</button>' : ''}`;
+  h.className = 'hinweis' + (ok ? ' gut' : ''); h.hidden = false; clearTimeout(hinweisTimer); hinweisTimer = setTimeout(() => h.hidden = true, zurueck ? 6000 : 2800);
+}
 
-/* ---------- Anträge und ihr Stand ---------- */
-let angemeldet = [...ANGEMELDET], naechsteNr = 4, rolle = 'studi', seite = '', offenerAntrag = 0;
+/* ---------- Anträge und ihr Status ---------- */
+let angemeldet = [...ANGEMELDET], rolle = 'studi', seite = '', offenerAntrag = 0;
 let dekanVon = 'HF', verfolgt = 0; // Studiengang der gezeigten Dekan-Ansicht; Antrag, dem die Vorführung folgt
-const antraege = [ // Anträge anderer (erfundener) Studierender, damit die Eingänge nicht leer sind
-  { id: 1, art: 'belegung', person: { name: 'Beispiel, Kim', matrikel: '654321', studiengang: 'HF', semester: '3' }, zeit: new Date('2027-01-25T08:40'), stand: 'dekan', schritte: {},
-    zeilen: [{ f: fach('20109'), bel: 'SpezM', bem: '' }, { f: fach('45001'), bel: 'W', bem: '' }] },
-  { id: 2, art: 'abmeldung', person: { name: 'Muster, Toni', matrikel: '246810', studiengang: 'HF', semester: '1' }, zeit: new Date('2027-01-22T15:10'), stand: 'amt', schritte: {},
-    zeilen: [{ f: fach('20102') }] },
-  { id: 3, art: 'belegung', person: { name: 'Probe, Mika', matrikel: '135790', studiengang: 'IP', semester: '2' }, zeit: new Date('2027-01-25T09:20'), stand: 'dekan', schritte: {},
-    zeilen: [{ f: fach('28202'), bel: 'W', bem: '' }] }
-];
+let korrektur = 0, eigeneListe = 'offen', erfolg = '', streng = false; // Antrag, der gerade korrigiert wird; Reiter unter "Meine Anträge"; Meldung nach dem Absenden; nach einem Absendeversuch auch fehlende Angaben melden
+
+// Beispielanträge (alle Personen erfunden): Person, Formular, Eingang, Status, Fächer [Nummer, Belegungsart, Prüfungsart]
+const P = (name, matrikel, studiengang, semester) => ({ name, matrikel, studiengang, semester });
+const antraege = [
+  [PERSON, 'belegung', '2026-04-22T11:05', 'fertig', [['20107', 'P']]],
+  [PERSON, 'abmeldung', '2026-07-02T16:40', 'fertig', [['20109']]],
+  [PERSON, 'belegung', '2026-04-24T09:15', 'fertig', [['20102', 'WahlM']]],
+  [P('Beispiel, Kim', '654321', 'HF', '3'), 'belegung', '2026-10-21T08:40', 'dekan', [['20109', 'SpezM'], ['45001', 'W', 'PL']]],
+  [P('Test, Charlie', '112233', 'HF', '1'), 'belegung', '2026-10-19T09:02', 'dekan', [['20101', 'W'], ['20110', 'W', 'SL'], ['20113', 'SpezM']]],
+  [P('Platzhalter, Jo', '445566', 'HF', '2'), 'belegung', '2026-10-20T17:26', 'dekan', [['20108', 'P']]],
+  [P('Probe, Mika', '135790', 'IP', '2'), 'belegung', '2026-10-20T09:20', 'dekan', [['28202', 'W']]],
+  [P('Muster, Toni', '246810', 'HF', '1'), 'belegung', '2026-10-19T10:12', 'amt', [['20102', 'W']]],
+  [P('Vorlage, Sascha', '778899', 'WI', '3'), 'belegung', '2026-10-20T13:55', 'amt', [['45002', 'WahlM']]],
+  [P('Entwurf, Nika', '990011', 'MD', '4'), 'abmeldung', '2026-10-20T08:31', 'amt', [['31002']]],
+  [P('Exempel, Ari', '223344', 'HF', '4'), 'belegung', '2026-04-21T10:00', 'fertig', [['20105', 'SpezM']]],
+  [P('Schablone, Uli', '556677', 'HF', '2'), 'belegung', '2026-10-19T08:05', 'zurueck', [['20112', 'W']], 'Fach ist nicht anrechenbar']
+].map(([person, art, zeit, stand, z, nein], i) => {
+  const d = new Date(zeit), spaeter = t => new Date(+d + t * 36e5), a = { id: i + 1, eigen: person === PERSON, art, person, zeit: d, stand, schritte: {}, zeilen: z.map(([nr, bel, pa]) => ({ f: fach(nr), bel, art: pa || fach(nr).art[0], bem: '' })) };
+  if (art === 'belegung' && (stand === 'amt' || stand === 'fertig')) { a.schritte.dekan = spaeter(3); a.zeilen.forEach(q => q.ok = true); }
+  if (stand === 'fertig') a.schritte.amt = spaeter(26);
+  if (nein) { a.von = 'dekan'; a.zeilen[0].nein = true; a.zeilen[0].dekanBem = nein; }
+  return a;
+});
+let naechsteNr = antraege.length + 1;
+const finde = id => antraege.find(a => a.id === id);
 const beiMir = (a, r = rolle) => r !== 'dekan' || (a.art === 'belegung' && a.person.studiengang === dekanVon); // Dekane sehen nur ihren Studiengang
 const wartend = r => antraege.filter(a => a.stand === r && beiMir(a, r));
 const dekanName = a => DEKANE[a.person.studiengang];
 const laeuft = a => a.stand === 'dekan' || a.stand === 'amt';
 const wartet = nr => antraege.some(a => a.eigen && laeuft(a) && a.zeilen.some(z => z.f.nr === nr));
-const standText = a => ({ dekan: `Wartet auf Unterschrift des Studiendekans ${a.person.studiengang}`, amt: (a.schritte.dekan ? 'Unterschrieben, wartet' : 'Wartet') + ' auf Bestätigung des Prüfungsamts', fertig: a.art === 'belegung' ? 'Bestätigt, Anmeldung verbucht' : 'Bestätigt, Abmeldung verbucht', zurueck: 'Zurückgegeben: ' + a.grund })[a.stand];
-const standKlasse = a => a.stand === 'fertig' ? 'ok' : a.stand === 'zurueck' ? 'nein' : 'warte';
+const statusText = a => ({ dekan: 'Wartet auf Unterschrift Studiendekan ' + a.person.studiengang, amt: 'Wartet auf Bestätigung Prüfungsamt', fertig: 'Bestätigt und verbucht', zurueck: 'Zurückgegeben' + (rolle === 'studi' ? ', bitte bearbeiten' : '') })[a.stand];
+const statusKlasse = a => a.stand === 'fertig' ? 'ok' : a.stand === 'zurueck' ? 'nein' : 'warte';
 // Worauf der Studiendekan achten sollte (kein Fehler)
 const auffaellig = (z, a) => a.art !== 'belegung' ? '' : z.f.sg !== a.person.studiengang ? 'anderer Studiengang' : z.bel === 'P' ? 'vorgezogenes Pflichtfach' : '';
 
@@ -330,10 +406,9 @@ const auffaellig = (z, a) => a.art !== 'belegung' ? '' : z.f.sg !== a.person.stu
    3. SEITEN
    ===================================================================== */
 function gehe(ziel) {
-  seite = ziel;
+  seite = ziel; streng = false; schliesseAuswahl(); $('#hinweis').hidden = true;
   const studi = rolle === 'studi', R = ROLLEN[rolle];
-  const zahl = wartend(rolle).length;
-  const reiterliste = studi ? REITER : [['eingang', `${R.offen} (${zahl})`], ['bearbeitet', R.fertig]];
+  const reiterliste = studi ? REITER : [['eingang', `${R.offen} (${wartend(rolle).length})`], ['bearbeitet', R.fertig]];
   const aktiv = ['belegung', 'abmeldung', 'antrag'].includes(ziel) ? (studi ? 'formulare' : 'eingang') : ziel;
   $('.haupt [data-reiter]').classList.toggle('an', studi);
   $('.balken').textContent = R.balken + (rolle === 'dekan' ? ' ' + STUDIENGAENGE[dekanVon] : ''); $('.person').textContent = rolle === 'dekan' ? 'Angemeldet: ' + DEKANE[dekanVon] : R.person;
@@ -341,9 +416,10 @@ function gehe(ziel) {
   $('.pfad').innerHTML = 'Sie sind hier: ' + (studi ? ['Startseite', 'Mein Studium', 'Studienservice', ...(aktiv === 'formulare' ? ['Formulare'] : [])] : ['Startseite', 'Studienservice', R.knopf]).map((t, i, l) => `<span>${i === l.length - 1 ? `<b>${t}</b>` : t}</span>`).join('<i>›</i>');
   $('#rollen').innerHTML = Object.entries(ROLLEN).map(([id, r]) => { const n = wartend(id).length; return `<button data-rolle="${id}" aria-pressed="${id === rolle}">${r.knopf}${n ? `<span class="zahl">${n}</span>` : ''}</button>`; }).join('');
   $('#dekanwahl').hidden = rolle !== 'dekan'; $('#dekanvon').value = dekanVon;
-  const v = antraege.find(a => a.id === verfolgt), station = v && (laeuft(v) ? v.stand : 'studi');
+  const v = finde(verfolgt), station = v && (laeuft(v) ? v.stand : 'studi');
   $('#folge').innerHTML = v && !(ziel === 'antrag' && offenerAntrag === v.id && rolle === station) ? `<button data-folge="${station}">${station === 'studi' ? 'Weiter: Was die Studierenden jetzt sehen' : 'Weiter: Was ' + (station === 'dekan' ? 'beim Studiendekan' : 'beim Prüfungsamt') + ' ankommt'} ›</button>` : '';
-  $('#beispiele').innerHTML = (BEISPIELE[ziel] || []).map((b, i) => `<button data-beispiel="${i}">${b[0]}</button>`).join('');
+  const beispiele = ziel === 'antrag' && !(rolle === 'dekan' && finde(offenerAntrag).stand === 'dekan') ? [] : BEISPIELE[ziel] || [];
+  $('#beispiele').innerHTML = beispiele.map((b, i) => `<button data-beispiel="${i}">${b[0]}</button>`).join('');
   (SEITEN[ziel] || SEITEN.leer)();
 }
 
@@ -368,32 +444,57 @@ function vorschau(f) {
 /* ---------- Bausteine der Formulare ---------- */
 const kopfzeile = '<tr><th>Name, Vorname</th><th style="width:20%">Matrikel-Nr.</th><th style="width:20%">Studiengang</th><th style="width:16%">Semester</th></tr>';
 const kopf = () => `<div class="rolle schmal"><table id="kopf">${kopfzeile}<tr>${[['name', 'Name, Vorname'], ['matrikel', 'Matrikelnummer'], ['studiengang', 'Studiengang'], ['semester', 'Semester']].map(([k, l]) => `<td class="feld"><input data-kopf="${k}" aria-label="${l}" value="${esc(PERSON[k])}" autocomplete="off"></td>`).join('')}</tr><tr class="meldung" hidden><td colspan="4" role="alert"></td></tr></table></div><p class="klein">Aus Ihrem MIO-Konto übernommen. Änderungen werden mit Ihrer Einschreibung abgeglichen.</p>`;
-const abschluss = (zusage, knopf) => `<label class="zusage"><input type="checkbox" id="zusage"><span>${zusage}</span></label><div class="senden"><span>Datum: <span id="heute"></span></span><button class="knopf" type="submit">${knopf}</button></div>`;
-const blattkopf = titel => `<button class="zurueck" data-reiter="formulare">‹ Zurück zu allen Formularen</button><form class="papier" novalidate><div class="oben"><span>An das Prüfungsamt der Hochschule</span><span>Hochschule</span></div><div id="sammel" role="alert" tabindex="-1"></div><h2>${titel}</h2>`;
-const wegtext = a => `<p><b>So geht es weiter:</b> Das System prüft Ihre Angaben. Danach ${WEG[a].includes('dekan') ? `unterschreibt der Studiendekan Ihres Studiengangs (${DEKANE[PERSON.studiengang]}), und das Prüfungsamt bestätigt endgültig` : 'bestätigt das Prüfungsamt die Abmeldung endgültig'}. Für die Frist zählt der Zeitpunkt, zu dem Sie absenden.</p>`;
-const fachkopf = zusatz => `<tr><th style="width:11%">Studiengang/ Vertiefung</th><th style="width:11%">Fach-Nr.</th><th>Fachbezeichnung</th><th style="width:11%">Belegungsart *)</th><th style="width:9%">Prüfungsart **)</th>${zusatz ? '' : `<th style="width:14%">genehmigt (Studiendekan)</th><th style="width:16%">Bemerkung</th>`}</tr>`;
-const zeile = zusatz => `<tr class="eintrag" data-zusatz="${zusatz ? 1 : ''}"><td class="feld"><select class="sg" aria-label="Studiengang"><option></option>${Object.keys(STUDIENGAENGE).map(k => `<option>${k}</option>`).join('')}</select></td><td class="feld"><input class="nr" inputmode="numeric" list="nummern" aria-label="Fachnummer" autocomplete="off"></td><td class="bez"></td>
-  ${zusatz ? '<td class="mitte">Z</td>' : '<td class="feld"><select class="belart" aria-label="Belegungsart"><option></option><option>P</option><option>W</option><option>SpezM</option><option>WahlM</option></select></td>'}
-  <td class="part mitte"></td>${zusatz ? '' : '<td class="dekan"></td><td class="feld"><input class="bem" aria-label="Bemerkung" autocomplete="off"></td>'}</tr><tr class="meldung" hidden><td colspan="${zusatz ? 5 : 7}" role="alert"></td></tr>`;
-const knoepfe = t => `<div class="zeilenknoepfe"><button type="button" class="waehlen" data-waehlen="${t}">Fach aus dem Verzeichnis wählen</button><button type="button" class="plus" data-plus="${t}">+ Zeile hinzufügen</button></div>`;
-const erklaerung = a => `<div class="fuss"><b>Erläuterungen:</b> ${a === 'belegung' ? '*) Belegungsart: <b>P</b> Pflichtfach, <b>W</b> Wahlpflichtfach, <b>Z</b> Zusatzfach, <b>SpezM</b> Spezialisierungsmodul, <b>WahlM</b> Wahlmodul<br>**) ' : ''}Prüfungsart: <b>PL</b> Prüfungsleistung (benotet), <b>SL</b> Studienleistung (unbenotet)</div>`;
+const abschluss = zusage => `<label class="zusage"><input type="checkbox" id="zusage"><span>${zusage}</span></label><div class="senden"><span>Datum: <span id="heute"></span></span><button class="knopf" type="submit">Unterschreiben und absenden</button></div>`;
+const blattkopf = titel => { const k = finde(korrektur); return `<button class="zurueck" data-reiter="formulare">‹ Zurück zur Formularübersicht</button><form class="papier" novalidate><div class="oben"><span>An das Prüfungsamt der Hochschule</span><span>Hochschule</span></div>${k ? rueckgabeBox(k) : ''}<div id="sammel" role="alert" tabindex="-1"></div><h2>${titel}</h2>`; };
+const rueckgabeBox = a => `<div class="kasten fehler"><b>Zurückgegeben vom ${a.von === 'dekan' ? 'Studiendekan' : 'Prüfungsamt'}</b>${a.grund ? `<p>${esc(a.grund)}</p>` : ''}${a.zeilen.filter(z => z.nein).map(z => `<p>${z.f.name} (${z.f.nr}): ${esc(z.dekanBem)}</p>`).join('')}</div>`;
+const fachkopf = (zusatz, lesen) => `<tr><th style="width:11%">Studiengang/ Vertiefung</th><th style="width:12%">Fach-Nr.</th><th>Fachbezeichnung</th><th style="width:11%">Belegungsart *)</th><th style="width:9%">Prüfungsart **)</th>${zusatz && !lesen ? '' : `<th style="width:14%">genehmigt (Studiendekan)</th><th style="width:${lesen ? 24 : 16}%">Bemerkung</th>`}${lesen ? '' : '<td class="weg"></td>'}</tr>`;
+const optionen = (l, wert = '') => (l.length === 1 ? l : ['', ...l]).map(o => `<option${o === wert ? ' selected' : ''}>${o}</option>`).join('');
+const ALLE_BEL = ['P', 'W', 'SpezM', 'WahlM'];
+const zeile = zusatz => `<tr class="eintrag" data-zusatz="${zusatz ? 1 : ''}"><td class="feld"><select class="sg" aria-label="Studiengang">${optionen(Object.keys(STUDIENGAENGE))}</select></td><td class="feld"><input class="nr" role="combobox" aria-expanded="false" aria-controls="auswahl" aria-autocomplete="list" aria-label="Fachnummer, Liste mit Pfeiltaste öffnen" autocomplete="off"></td><td class="bez"></td>
+  ${zusatz ? '<td class="mitte">Z</td>' : `<td class="feld"><select class="belart" aria-label="Belegungsart">${optionen(ALLE_BEL)}</select></td>`}
+  <td class="part mitte"></td>${zusatz ? '' : '<td class="dekan"></td><td class="feld"><input class="bem" aria-label="Bemerkung" autocomplete="off"></td>'}<td class="weg"><button type="button" data-loeschen title="Zeile löschen" aria-label="Zeile löschen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></td></tr><tr class="meldung" hidden><td colspan="${zusatz ? 5 : 7}" role="alert"></td></tr>`;
+const knoepfe = t => `<div class="zeilenknoepfe"><button type="button" class="waehlen" data-waehlen="${t}">Fach aus dem Verzeichnis wählen</button><button type="button" class="plus" data-plus="${t}">+ Zeile hinzufügen</button><button type="button" class="plus" data-minus="${t}">− letzte Zeile entfernen</button></div>`;
+const erklaerung = a => a === 'belegung' ? '<div class="fuss"><b>Erläuterungen:</b> *) Belegungsart: <b>P</b> Pflichtfach, <b>W</b> Wahlpflichtfach, <b>Z</b> Zusatzfach, <b>SpezM</b> Spezialisierungsmodul, <b>WahlM</b> Wahlmodul<br>**) Prüfungsart: <b>PL</b> Prüfungsleistung (benotet), <b>SL</b> Studienleistung (unbenotet)</div>' : '';
 
+// Fortschritt als Pfeilkette: erledigt, aktuell, ausstehend
 function verlauf(a) {
   const weg = WEG[a.art], pos = a.stand === 'fertig' ? weg.length : weg.indexOf(a.stand === 'zurueck' ? a.von : a.stand);
   const punkte = [['Automatisch geprüft', a.zeit], ...weg.map(w => [w === 'dekan' ? 'Unterschrift Studiendekan ' + a.person.studiengang : 'Bestätigung Prüfungsamt', a.schritte[w]])];
-  return `<ol class="verlauf">${punkte.map(([t, z], i) => { const k = i <= pos ? 'fertig' : i === pos + 1 ? (a.stand === 'zurueck' ? 'stopp' : 'dran') : ''; return `<li class="${k}"><b>${t}</b><span>${k === 'fertig' ? datum(z) : k === 'dran' ? 'in Bearbeitung' : k === 'stopp' ? 'zurückgegeben' : 'ausstehend'}</span></li>`; }).join('')}</ol>`;
+  return `<ol class="verlauf">${punkte.map(([t, z], i) => {
+    const k = i <= pos ? 'fertig' : i === pos + 1 ? (a.stand === 'zurueck' ? 'stopp' : 'dran') : 'offen';
+    const text = { fertig: 'Erledigt: ' + (z ? datum(z) : ''), dran: 'Aktueller Schritt', stopp: 'Zurückgegeben', offen: 'Noch ausstehend' }[k];
+    return `<li class="${k}"${k === 'dran' ? ' aria-current="step"' : ''}><i aria-hidden="true">${{ fertig: '✓', stopp: '!' }[k] || i + 1}</i><div><b>${t}</b><span>${text}</span></div></li>`; }).join('')}</ol>`;
 }
-const liste = (l, wer) => `<div class="rolle"><table class="liste"><tr>${wer ? '<th>Studierende/r</th>' : ''}<th>Formular</th><th>Eingereicht</th><th>Stand</th><th></th></tr>${l.map(a => `<tr>${wer ? `<td>${esc(a.person.name)}</td>` : ''}<td>${artname(a.art)}</td><td>${datum(a.zeit)}</td><td class="${standKlasse(a)}">${esc(standText(a))}</td><td><button class="oeffnen" data-antrag="${a.id}">Öffnen</button></td></tr>`).join('')}</table></div>`;
 
-// Ausgefülltes Formular zum Lesen (für alle drei Ansichten)
-function dokument(a) {
+/* ---------- Antragslisten mit Sortierung und Filter ---------- */
+let aktListe = [], mitName = false;
+function listenseite(l, { name, aelteste, fertig }) {
+  aktListe = l; mitName = name;
+  const wahl = (id, text, o) => `<label>${text}<select id="${id}">${o.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
+  const sort = [['neu', 'Neueste zuerst'], ['alt', 'Älteste zuerst']];
+  return (l.length < 3 ? '' : `<div class="filter">${name ? '<label>Name oder Matrikelnummer<input type="search" id="f-suche" autocomplete="off"></label>' : ''}
+    ${wahl('f-sort', 'Sortierung', aelteste ? sort.reverse() : sort)}${wahl('f-art', 'Formular', [['', 'Alle Formulare'], ['belegung', 'Belegung'], ['abmeldung', 'Prüfungsabmeldung']])}
+    ${wahl('f-zeit', 'Zeitraum', [['', 'Alle'], ['monat', 'Letzter Monat'], ['dieses', 'Dieses Semester'], ['frueher', 'Ältere Semester']])}${fertig ? wahl('f-status', 'Status', [['', 'Alle'], ['gut', 'Bestätigt oder weitergeleitet'], ['zurueck', 'Zurückgegeben']]) : ''}</div>`) + '<div id="liste"></div>';
+}
+function zeichneListe() {
+  const w = id => $('#f-' + id)?.value || '', q = w('suche').trim().toLowerCase(), start = new Date(SEMESTER.start), monat = new Date(jetzt()); monat.setMonth(monat.getMonth() - 1);
+  const l = aktListe.filter(a => (!q || (a.person.name + ' ' + a.person.matrikel).toLowerCase().includes(q)) && (!w('art') || a.art === w('art')) && (!w('status') || (a.stand === 'zurueck') === (w('status') === 'zurueck'))
+    && (!w('zeit') || (w('zeit') === 'monat' ? a.zeit >= monat : (a.zeit >= start) === (w('zeit') === 'dieses')))).sort((a, b) => w('sort') === 'alt' ? a.zeit - b.zeit : b.zeit - a.zeit);
+  $('#liste').innerHTML = !aktListe.length ? '<p class="leer">Zurzeit liegt nichts vor.</p>' : !l.length ? '<p class="leer">Kein Antrag passt zu dieser Auswahl.</p>'
+    : `<div class="rolle"><table class="liste"><tr>${mitName ? '<th>Studierende/r</th>' : ''}<th>Formular</th><th>Eingereicht</th><th>Status</th><th></th></tr>${l.map(a => `<tr>${mitName ? `<td>${esc(a.person.name)}</td>` : ''}<td>${artname(a.art)}${a.korrigiert ? ' <span class="merk">korrigiert</span>' : ''}</td><td>${datum(a.zeit)}</td><td class="${statusKlasse(a)}">${statusText(a)}</td><td><button class="oeffnen" data-antrag="${a.id}">Öffnen</button></td></tr>`).join('')}</table></div>`;
+}
+
+// Ausgefülltes Formular zum Lesen. Mit "entscheiden" bekommt der Studiendekan je Fach zwei Knöpfe.
+function dokument(a, entscheiden) {
   const p = a.person, sig = a.schritte.dekan, l1 = a.zeilen.filter(z => !z.zusatz), l2 = a.zeilen.filter(z => z.zusatz);
-  const tab = (l, zusatz) => `<div class="rolle"><table>${fachkopf(zusatz)}${l.map(z => { const h = auffaellig(z, a); return `<tr><td>${z.f.sg}</td><td>${z.f.nr}</td><td>${z.f.name}</td><td class="mitte">${zusatz ? 'Z' : z.bel}</td><td class="mitte">${z.f.art}</td>${zusatz ? '' : `<td class="dekan">${sig ? '<b class="ok">genehmigt</b>' : ''}</td><td>${esc(z.bem || '')}${z.bem && h ? '<br>' : ''}${h ? `<span class="merk">${h}</span>` : ''}</td>`}</tr>`; }).join('')}</table></div>`;
-  return `<div class="papier"><div class="oben"><span>An das Prüfungsamt der Hochschule</span><span>Hochschule</span></div><h2>${artname(a.art)}</h2><div class="semester">Wintersemester 2026/27</div>
+  const urteil = z => { const i = a.zeilen.indexOf(z); return entscheiden ? `<div class="urteil" role="group" aria-label="${z.f.name}"><button type="button" class="ja" data-urteil="ja" data-i="${i}" aria-pressed="${!!z.ok}" title="Genehmigen" aria-label="Genehmigen">✓</button><button type="button" class="no" data-urteil="nein" data-i="${i}" aria-pressed="${!!z.nein}" title="Nicht genehmigen" aria-label="Nicht genehmigen">✕</button></div>` : z.ok ? '<b class="ok">✓ genehmigt</b>' : z.nein ? '<b class="nein">✕ nicht genehmigt</b>' : ''; };
+  const bemerkung = z => { const h = auffaellig(z, a), i = a.zeilen.indexOf(z); return [esc(z.bem || ''), h && `<span class="merk">${h}</span>`, z.nein && (entscheiden ? `<input class="dekanbem" data-i="${i}" value="${esc(z.dekanBem || '')}" placeholder="Was ist falsch?" aria-label="Grund für ${z.f.name}">` : `<b class="nein">${esc(z.dekanBem || '')}</b>`)].filter(Boolean).join('<br>'); };
+  const tab = (l, zusatz) => `<div class="rolle"><table>${fachkopf(zusatz, 1)}${l.map(z => `<tr class="${z.nein ? 'abgelehnt' : ''}"><td>${z.f.sg}</td><td>${z.f.nr}</td><td>${z.f.name}</td><td class="mitte">${zusatz ? 'Z' : z.bel}</td><td class="mitte">${z.art}</td><td class="dekan">${urteil(z)}</td><td>${bemerkung(z)}</td></tr>`).join('')}</table></div>`;
+  return `<div class="papier"><div class="oben"><span>An das Prüfungsamt der Hochschule</span><span>Hochschule</span></div><h2>${a.art === 'belegung' ? 'Belegung' : 'Prüfungsabmeldung'}</h2><div class="semester">${a.art === 'belegung' ? 'Prüfungsanmeldung' : 'Für das'} ${semesterVon(a.zeit)}</div>
     <div class="rolle schmal"><table>${kopfzeile}<tr><td>${esc(p.name)}</td><td>${esc(p.matrikel)}</td><td>${esc(p.studiengang)}</td><td>${esc(p.semester)}</td></tr></table></div>
     ${a.art === 'belegung' ? (l1.length ? '<h3>1. Vorgezogene Pflichtfächer und Wahlpflichtfächer</h3>' + tab(l1) : '') + (l2.length ? '<h3>2. Zusatzfächer</h3>' + tab(l2, 1) : '')
-      : `<h3>Abmeldung von</h3><div class="rolle"><table><tr><th>Fach-Nr.</th><th>Fachbezeichnung</th><th>Prüfungsart</th><th>Prüfungstermin</th></tr>${a.zeilen.map(z => `<tr><td>${z.f.nr}</td><td>${z.f.name}</td><td>${z.f.art}</td><td>${datum(new Date(z.f.termin))}</td></tr>`).join('')}</table></div>`}
-    <div class="unterschriften"><div><span class="sig">${esc(p.name.split(', ').reverse().join(' '))}</span>Digital eingereicht, ${datum(a.zeit)}<b>Studierende/r</b></div>${WEG[a.art].includes('dekan') ? `<div><span class="sig">${sig ? dekanName(a) : ''}</span>${sig ? 'Digital unterschrieben, ' + datum(sig) : 'Unterschrift ausstehend'}<b>Studiendekan ${STUDIENGAENGE[p.studiengang]}</b></div>` : ''}</div>${erklaerung(a.art)}</div>`;
+      : `<h3>Abmeldung von</h3><div class="rolle"><table><tr><th>Fach-Nummer</th><th>Fachbezeichnung</th><th>Erstmalige Anmeldung</th><th>Datum der Prüfung</th><th>Vermerk Prüfungsamt</th></tr>${a.zeilen.map(z => `<tr><td>${z.f.nr}</td><td>${z.f.name}</td><td class="mitte">ja</td><td>${datum(new Date(z.f.termin))}</td><td class="dekan">${a.stand === 'fertig' ? '<b class="ok">✓ verbucht</b>' : ''}</td></tr>`).join('')}</table></div>`}
+    <div class="unterschriften"><div><span class="sig">${esc(p.name.split(', ').reverse().join(' '))}</span>Digital unterschrieben, ${datum(a.zeit)}<b>Studierende/r</b></div>${WEG[a.art].includes('dekan') ? `<div><span class="sig">${sig ? dekanName(a) : ''}</span>${sig ? 'Digital unterschrieben, ' + datum(sig) : 'Unterschrift ausstehend'}<b>Studiendekan ${STUDIENGAENGE[p.studiengang]}</b></div>` : ''}</div>${erklaerung(a.art)}</div>`;
 }
 
 const SEITEN = {
@@ -401,48 +502,99 @@ const SEITEN = {
   leer() { inhalt.innerHTML = `<h2>${REITER.find(r => r[0] === seite)[1]}</h2><p>Dieser Reiter ist nicht Teil des Prototyps. Die Neuerung finden Sie unter „Formulare“.</p>`; },
 
   formulare() {
-    const eigene = antraege.filter(a => a.eigen).reverse();
-    inhalt.innerHTML = `${eigene.length ? `<h2>Meine Anträge</h2>${liste(eigene)}<div style="height:36px"></div>` : ''}<h2>Formulare</h2><p>Wählen Sie ein Formular aus. Ihre Angaben werden sofort geprüft und automatisch weitergeleitet.</p><div class="formulare">${FORMULARE.map(f =>
-      `<button class="karte${f.ziel ? ' aktiv' : ''}" ${f.ziel ? `data-formular="${f.ziel}"` : 'data-aus'}><span class="blatt">${vorschau(f)}</span><span class="name">${f.name}${f.ziel ? '' : '<small>Im Prototyp nicht verfügbar</small>'}</span></button>`).join('')}</div>`;
+    const eigene = antraege.filter(a => a.eigen), offen = eigene.filter(a => a.stand !== 'fertig'), zu = eigene.filter(a => a.stand === 'fertig');
+    inhalt.innerHTML = `${erfolg ? `<p class="erfolg" role="status"><i class="haken" aria-hidden="true">✓</i>${erfolg}</p>` : ''}<h2>Meine Anträge</h2>
+      <div class="unterreiter"><button data-eigene="offen" aria-pressed="${eigeneListe === 'offen'}">Offene Anträge (${offen.length})</button><button data-eigene="zu" aria-pressed="${eigeneListe === 'zu'}">Abgeschlossene Anträge (${zu.length})</button></div>
+      ${listenseite(eigeneListe === 'offen' ? offen : zu, {})}<h2 style="margin-top:44px">Formulare</h2><div class="formulare">${FORMULARE.map(f =>
+      `<button class="karte${f.ziel ? ' aktiv' : ''}" ${f.ziel ? `data-formular="${f.ziel}"` : 'data-aus'}><span class="blatt">${vorschau(f)}</span><span class="name">${f.name}<small>${!f.ziel ? 'Im Prototyp nicht verfügbar' : f.ziel === 'abmeldung' ? `bis ${ABMELDUNG_STUNDEN} Stunden vor der Prüfung` : fensterOffen() ? `geöffnet bis ${tag(fensterBis)}` : jetzt() < fensterVon ? `öffnet am ${tag(fensterVon)}` : `geschlossen seit ${tag(fensterBis)}`}</small></span></button>`).join('')}</div>`;
+    erfolg = ''; zeichneListe();
   },
 
   belegung() {
-    inhalt.innerHTML = blattkopf(artname('belegung')) + `<div class="semester"><label for="semester">Prüfungsanmeldung</label><select id="semester"><option>Wintersemester 2026/27</option><option>Sommersemester 2027</option></select></div><div class="semfehler" id="semfehler" role="alert"></div>` + kopf() + `
-      <p><b>Die auf diesem Formular angegebenen Belegungen sind rechtsverbindlich. Eine Anmeldung ist bis ${FRIST_STUNDEN} Stunden vor der Prüfung möglich.</b></p>${wegtext('belegung')}
+    inhalt.innerHTML = blattkopf('Belegung') + `<div class="semester"><label for="semester">Prüfungsanmeldung</label><select id="semester"><option>${SEMESTER.name}</option><option>Sommersemester 2027</option></select></div><div class="semfehler" id="semfehler" role="alert"></div>` + kopf() + `
+      <p><b>Die auf diesem Formular angegebenen Belegungen sind rechtsverbindlich.<br>Sie sind verpflichtet, Ihre vom Prüfungsamt verbuchten Prüfungsanmeldungen in MIO zu kontrollieren. Dies ist einige Tage nach der Belegungszeit bzw. nach Abgabe des Formulars möglich.</b></p>
+      <p><b>Belegungszeit:</b> ${tag(fensterVon)} bis ${tag(fensterBis)}</p>
       <h3>1. Vorgezogene Pflichtfächer und Wahlpflichtfächer</h3>
-      <p>Wahlpflichtfächer werden mit der Belegung prüfungsrechtlich zu Pflichtfächern, sie müssen also bestanden werden. Ersatzfächer und Fächer für ein Auslandsstudiensemester geben Sie bitte unter „Bemerkung“ an.</p>
+      <p>Wahlpflichtfächer werden mit der Belegung prüfungsrechtlich zu Pflichtfächern, d.h. sie müssen bestanden werden.</p>
+      <p>Sofern die betreffende Prüfung im Folgesemester (oder dem nächstmöglichen Semester) nicht angeboten werden kann, müssen Sie an deren Stelle ein vom Studiendekan festzulegendes Ersatzfach neu belegen. Dies gilt auch dann, wenn das betreffende Fach für einen Studienabschluss nicht erforderlich ist.</p>
+      <p>Wahlpflichtfächer können erst nach dem Bestehen in Zusatzfächer umgewandelt werden. Eine Studienleistung (unbenotet) kann nicht nachträglich in eine Prüfungsleistung (benotet) umgewandelt werden; umgekehrt ist dies nach Bestehen der Prüfungsleistung möglich.</p>
+      <p><b>Alle Belegungen gehen nach dem Absenden zur Genehmigung an Ihren Studiendekan.</b> Bitte unter „Bemerkung“ kennzeichnen:</p>
+      <ul><li>für ein Auslandsstudiensemester ausnahmsweise anzurechnende Wahlpflichtfächer</li><li>Ersatzfächer (angeben, welches Fach ersetzt werden soll)</li></ul>
       <div class="rolle"><table id="t1">${fachkopf()}${zeile().repeat(4)}</table></div>${knoepfe('t1')}
       <h3>2. Zusatzfächer</h3>
-      <p>Zusatzfächer können auf Antrag wieder gelöscht, aber nicht in Wahlpflichtfächer umgewandelt werden. Sie zählen nicht zur Gesamtnote.</p>
+      <p>Die Belegung von Zusatzfächern kann auf Antrag nachträglich wieder gelöscht werden. Zusatzfächer können nicht in Wahlpflichtfächer umgewandelt werden. Bestandene, benotete Zusatzfächer können auf Antrag in das Zeugnis übernommen werden. Sie werden nicht bei der Berechnung der Gesamtnote berücksichtigt.</p>
       <div class="rolle"><table id="t2">${fachkopf(1)}${zeile(1).repeat(2)}</table></div>${knoepfe('t2')}
-      <datalist id="nummern">${FAECHER.map(f => `<option value="${f.nr}">${f.name}</option>`).join('')}</datalist>
-      ${abschluss('Ich bestätige, dass meine Angaben stimmen und die Belegung rechtsverbindlich ist.', 'Belegung absenden')}${erklaerung('belegung')}</form>`;
+      ${abschluss('Ich bestätige, dass meine Angaben stimmen und die Belegung rechtsverbindlich ist.')}${erklaerung('belegung')}</form>`;
+    const k = finde(korrektur);
+    if (k) for (const [t, l] of [['t1', k.zeilen.filter(z => !z.zusatz)], ['t2', k.zeilen.filter(z => z.zusatz)]]) {
+      $(`#${t} tbody`).insertAdjacentHTML('beforeend', zeile(t === 't2').repeat(Math.max(0, l.length - $$(`#${t} .eintrag`).length)));
+      l.forEach((z, i) => { const tr = $$(`#${t} .eintrag`)[i]; fuelleZeile(tr, z.f.nr, z.bel, z.art); if ($('.bem', tr)) $('.bem', tr).value = z.bem || ''; if (z.nein) { tr.dataset.anmerkung = z.dekanBem; tr.dataset.alt = stand(tr); } });
+    }
     pruefe();
   },
 
   abmeldung() {
-    const l = FAECHER.filter(f => angemeldet.includes(f.nr));
-    inhalt.innerHTML = blattkopf(artname('abmeldung')) + `<div class="semester">Wintersemester 2026/27</div>` + kopf() + `
-      <p><b>Eine Abmeldung ist bis ${FRIST_STUNDEN} Stunden vor der Prüfung möglich.</b> Danach gilt die Anmeldung als verbindlich.</p>${wegtext('abmeldung')}
-      <h3>Angemeldete Prüfungen</h3><p>Kreuzen Sie an, von welchen Prüfungen Sie sich abmelden möchten.</p>
-      <div class="rolle"><table id="t3"><tr><th style="width:9%">abmelden</th><th style="width:10%">Fach-Nr.</th><th>Fachbezeichnung</th><th style="width:9%">Prüfungsart</th><th style="width:22%">Prüfungstermin</th><th style="width:22%">Abmeldung bis</th></tr>
-      ${l.map(f => `<tr class="eintrag" data-nr="${f.nr}"><td class="mitte"><input type="checkbox" class="ab" aria-label="${f.name} abmelden"></td><td>${f.nr}</td><td>${f.name}</td><td class="mitte">${f.art}</td><td>${datum(new Date(f.termin))}</td><td>${datum(frist(f))}</td></tr><tr class="meldung" hidden><td colspan="6" role="alert"></td></tr>`).join('') || '<tr><td colspan="6">Sie sind zu keiner Prüfung angemeldet.</td></tr>'}</table></div>
-      ${abschluss('Ich möchte mich von den angekreuzten Prüfungen verbindlich abmelden.', 'Abmeldung absenden')}${erklaerung('abmeldung')}</form>`;
+    const l = FAECHER.filter(f => angemeldet.includes(f.nr)), k = finde(korrektur);
+    inhalt.innerHTML = blattkopf('Prüfungsabmeldung') + `<div class="semester">Für das ${SEMESTER.name}</div>` + kopf() + `
+      <p><b>Hinweise</b> (Allgemeiner Teil der SPO für Bachelor (§ 11) und Master (§ 10) sowie ZPA-Beschlüsse):</p>
+      <p>Sie können von einer Prüfung, die zum ersten Mal angemeldet ist, ohne Angabe von Gründen auf Antrag zurücktreten. Dieser Antrag muss spätestens bis <b>einen Tag (${ABMELDUNG_STUNDEN} Stunden) vor dem Prüfungstermin</b> gestellt werden. Sofern eine Leistungsfeststellung aus mehreren Teilprüfungen besteht, so ist ein Rücktritt nach der Teilnahme an der ersten Teilprüfung nicht mehr möglich. Hier gilt als Abmeldefrist der Tag der ersten Prüfung.</p>
+      <p>Eine Prüfungsleistung wird mit „nicht ausreichend“ (5,0) bewertet, wenn ein Prüfungstermin ohne fristgerecht erklärten Rücktritt oder ohne einen triftigen Grund versäumt wird. Der für den Rücktritt oder das Versäumnis geltend gemachte Grund muss unverzüglich schriftlich angezeigt und glaubhaft gemacht werden (z.B. ein ärztliches Attest innerhalb von 3 Arbeitstagen).</p>
+      <p><b>Die auf diesem Formular angegebenen Abmeldungen von der Leistungsfeststellung bzw. Prüfung sind rechtsverbindlich.</b></p>
+      <p><b>Hinweis für BAföG-Empfänger: Freiwillige Rücktritte können zum Verlust des BAföG-Anspruchs führen!</b></p>
+      <div class="rolle"><table id="t3"><tr><th style="width:9%">abmelden</th><th style="width:9%">Fach-Nummer</th><th>Fachbezeichnung</th><th style="width:10%">Erstmalige Anmeldung</th><th style="width:20%">Datum der Prüfung</th><th style="width:20%">Abmeldung bis</th><th style="width:10%">Vermerk Prüfungsamt</th></tr>
+      ${l.map(f => `<tr class="eintrag" data-nr="${f.nr}"><td class="mitte"><input type="checkbox" class="ab" aria-label="${f.name} abmelden"${k && k.zeilen.some(z => z.f === f) ? ' checked' : ''}></td><td>${f.nr}</td><td>${f.name}</td><td class="mitte">${WIEDERHOLUNG.includes(f.nr) ? 'nein' : 'ja'}</td><td>${datum(new Date(f.termin))}</td><td>${WIEDERHOLUNG.includes(f.nr) ? 'nur über das Prüfungsamt' : datum(frist(f))}</td><td class="dekan"></td></tr><tr class="meldung" hidden><td colspan="7"></td></tr>`).join('') || '<tr><td colspan="7">Sie sind zu keiner Prüfung angemeldet.</td></tr>'}</table></div>
+      <p style="margin-top:14px"><b>Kontrollieren Sie unbedingt Ihre vom Prüfungsamt verbuchten Abmeldungen.</b></p>
+      ${abschluss('Ich möchte mich von den angekreuzten Prüfungen verbindlich abmelden.')}</form>`;
     pruefe();
   },
 
-  eingang() { const l = wartend(rolle).reverse(); inhalt.innerHTML = `<h2>${ROLLEN[rolle].offen}</h2><p>${ROLLEN[rolle].text}</p>${l.length ? liste(l, 1) : '<p class="leer">Zurzeit liegt nichts vor.</p>'}`; },
-  bearbeitet() { const l = antraege.filter(a => beiMir(a) && (a.schritte[rolle] || a.von === rolle)); inhalt.innerHTML = `<h2>Bearbeitete Anträge</h2>${l.length ? liste(l, 1) : '<p class="leer">Noch keine bearbeiteten Anträge.</p>'}`; },
+  eingang() { inhalt.innerHTML = `<h2>${ROLLEN[rolle].offen}</h2>${listenseite(wartend(rolle), { name: true, aelteste: true })}`; zeichneListe(); },
+  bearbeitet() { inhalt.innerHTML = `<h2>Bearbeitete Anträge</h2>${listenseite(antraege.filter(a => beiMir(a) && (a.schritte[rolle] || a.von === rolle)), { name: true, fertig: true })}`; zeichneListe(); },
 
   antrag() {
-    const a = antraege.find(x => x.id === offenerAntrag), dran = a.stand === rolle, studi = rolle === 'studi';
-    const checks = ['Name, Matrikelnummer, Studiengang und Semester stimmen mit der Einschreibung überein', `Frist eingehalten (mindestens ${FRIST_STUNDEN} Stunden vor der Prüfung)`, ...(a.art === 'belegung' ? ['Fachnummern, Studiengang und Belegungsart passen zusammen', 'Keine doppelten Fächer, keine Terminkonflikte, Voraussetzungen erfüllt'] : ['Anmeldung zu allen Prüfungen liegt vor']), ...(rolle === 'amt' && a.schritte.dekan ? [`Unterschrieben vom zuständigen Studiendekan (${a.person.studiengang}): ${dekanName(a)}`] : [])];
-    inhalt.innerHTML = `<button class="zurueck" data-reiter="${studi ? 'formulare' : 'eingang'}">‹ Zurück zur Übersicht</button>
-      <div class="ergebnis"><div class="stand ${standKlasse(a)}" tabindex="-1"><h2>${studi && laeuft(a) ? 'Ihr Antrag ist geprüft und unterwegs' : dran ? 'Neu eingegangen: ' + artname(a.art) + ' von ' + esc(a.person.name.split(', ').reverse().join(' ')) : a.stand === 'zurueck' ? 'Antrag zurückgegeben' : a.stand === 'fertig' ? 'Antrag bestätigt' : artname(a.art)}</h2><p>${esc(standText(a))}${studi && laeuft(a) ? '. Sie müssen nichts weiter tun und keine E‑Mail schreiben.' : ''}</p></div>${verlauf(a)}
-      ${studi ? '' : `<div class="checks"><b>Vom System geprüft</b><ul>${checks.map(c => `<li>${c}</li>`).join('')}</ul></div>`}
-      ${dran ? `<div class="entscheiden"><button class="knopf" data-weiter>${ROLLEN[rolle].aktion}</button><button class="knopf hell" data-zurueckgeben>Zurückgeben</button></div><form class="grundform" hidden><label for="grund">Grund für die Rückgabe (sieht die studierende Person)</label><input id="grund" autocomplete="off"><button class="knopf" type="submit">Mit Grund zurückgeben</button></form>` : ''}</div>${dokument(a)}`;
+    const a = finde(offenerAntrag), dran = a.stand === rolle, studi = rolle === 'studi', bel = a.art === 'belegung';
+    const checks = ['Name, Matrikelnummer, Studiengang und Semester stimmen mit der Einschreibung überein', a.korrigiert && bel ? 'Korrektur eines Antrags, der in der Belegungszeit eingereicht wurde' : bel ? 'In der Belegungszeit eingereicht' : `Abmeldefrist eingehalten (${ABMELDUNG_STUNDEN} Stunden vor der Prüfung)`, ...(bel ? ['Fachnummern, Studiengang, Belegungsart und Prüfungsart passen zusammen', 'Keine doppelten Fächer, keine Terminkonflikte, Voraussetzungen erfüllt'] : ['Anmeldung liegt vor, keine Wiederholungsprüfung']), ...(rolle === 'amt' && a.schritte.dekan ? [`Unterschrieben vom zuständigen Studiendekan (${a.person.studiengang}): ${dekanName(a)}`] : [])];
+    inhalt.innerHTML = `<button class="zurueck" data-reiter="${studi ? 'formulare' : 'eingang'}">‹ Zurück zur ${studi ? 'Formularübersicht' : 'Übersicht'}</button>
+      <div class="ergebnis"><h2 id="antragtitel" tabindex="-1">${artname(a.art)}${studi ? '' : ' von ' + esc(a.person.name.split(', ').reverse().join(' '))}</h2>${verlauf(a)}${a.stand === 'zurueck' ? rueckgabeBox(a) : ''}
+      ${studi ? '' : `<div class="checks"><b>Vom System geprüft</b><ul>${checks.map(c => `<li>${c}</li>`).join('')}</ul></div>`}</div>
+      <div id="dok">${dokument(a, dran && rolle === 'dekan')}</div>
+      <div class="ergebnis unten">${dran ? `<div class="entscheiden" id="entscheiden"></div><form class="grundform" hidden><label for="grund">Grund für die Rückgabe (sieht die studierende Person)</label><input id="grund" autocomplete="off"><button class="knopf" type="submit">Zurückgeben</button></form>`
+        : `<div class="entscheiden">${studi && a.stand === 'zurueck' ? '<button class="knopf" data-bearbeiten>Bearbeiten</button>' : ''}<button class="knopf${studi && a.stand === 'zurueck' ? ' hell' : ''}" data-reiter="${studi ? 'formulare' : 'eingang'}">Zurück zur ${studi ? 'Formularübersicht' : 'Übersicht'}</button></div>`}</div>`;
+    if (dran) zeichneEntscheidung();
   }
 };
+
+/* ---------- Entscheidung von Studiendekan und Prüfungsamt ---------- */
+function zeichneEntscheidung() {
+  const a = finde(offenerAntrag), nein = a.zeilen.filter(z => z.nein).length, offen = a.zeilen.filter(z => !z.nein && !z.ok).length, zurueck = '<button class="knopf hell" data-reiter="eingang">Zurück zur Übersicht</button>';
+  $('#entscheiden').innerHTML = rolle === 'amt' ? `<button class="knopf" data-weiter>Endgültig bestätigen</button><button class="knopf hell" data-zurueckgeben>Zurückgeben</button>${zurueck}`
+    : nein ? `<button class="knopf" data-ablehnen>Mit Anmerkung zurückgeben (${nein} ${nein === 1 ? 'Fach' : 'Fächer'})</button>${zurueck}`
+    : `<button class="knopf" data-weiter>${offen ? 'Alle genehmigen, unterschreiben und weiterleiten' : 'Unterschreiben und weiterleiten'}</button><button class="knopf hell" data-zurueckgeben>Ganzes Formular zurückgeben</button>${zurueck}`;
+}
+function urteile(i, wahl) {
+  const a = finde(offenerAntrag), z = a.zeilen[i], k = wahl === 'ja' ? 'ok' : 'nein', neu = !z[k];
+  z.ok = z.nein = false; z[k] = neu; $('.grundform').hidden = true;
+  $('#dok').innerHTML = dokument(a, true); zeichneEntscheidung();
+  (z.nein ? $(`.dekanbem[data-i="${i}"]`) : $(`[data-urteil="${wahl}"][data-i="${i}"]`)).focus();
+}
+// Studiendekan unterschreibt oder Prüfungsamt bestätigt: Antrag geht zur nächsten Stelle
+function weiter() {
+  const a = finde(offenerAntrag), weg = WEG[a.art]; if (a.eigen) verfolgt = a.id;
+  if (rolle === 'dekan') a.zeilen.forEach(z => z.ok = true);
+  a.schritte[rolle] = jetzt(); a.stand = weg[weg.indexOf(rolle) + 1] || 'fertig';
+  if (a.stand === 'fertig' && a.eigen) { const nrn = a.zeilen.map(z => z.f.nr); angemeldet = a.art === 'belegung' ? angemeldet.concat(nrn) : angemeldet.filter(n => !nrn.includes(n)); }
+  gehe('eingang'); $('#reiter').scrollIntoView({ block: 'nearest' }); zeigeHinweis(a.stand === 'amt' ? 'Unterschrieben und weitergeleitet' : 'Bestätigt und verbucht', { ok: true });
+}
+function zurueckgeben(grund) {
+  const a = finde(offenerAntrag); if (a.eigen) verfolgt = a.id;
+  a.stand = 'zurueck'; a.von = rolle; a.grund = grund;
+  gehe('eingang'); $('#reiter').scrollIntoView({ block: 'nearest' }); zeigeHinweis('An die studierende Person zurückgegeben', { ok: true });
+}
+function ablehnen() { // jedes nicht genehmigte Fach braucht einen Grund
+  const leer = $$('.dekanbem').find(i => !i.value.trim());
+  if (leer) { leer.classList.add('falsch'); leer.focus(); zeigeHinweis('Bitte angeben, was an diesem Fach falsch ist'); return; }
+  zurueckgeben('');
+}
 
 /* =====================================================================
    4. PRÜFUNG: läuft bei jeder Eingabe und beim Absenden
@@ -454,14 +606,21 @@ function melde(tr, art, texte) {
 }
 const rot = (feld, an) => { feld.classList.toggle('falsch', !!an); feld.setAttribute('aria-invalid', !!an); };
 
-// Gründe, aus denen ein Fach gerade gar nicht belegt werden kann. Gilt fürs Formular und fürs Verzeichnis.
+// Gründe, aus denen ein Fach nicht belegt werden kann. Gilt fürs Formular, die Auswahlliste und das Verzeichnis.
 function sperre(f) {
   if (BESTANDEN.includes(f.nr)) return 'Bereits bestanden.';
   if (angemeldet.includes(f.nr)) return 'Sie sind bereits angemeldet.';
   if (wartet(f.nr)) return 'Ihr Antrag dafür ist bereits in Bearbeitung.';
   if (!f.termin) return 'In diesem Semester wird keine Prüfung angeboten.';
-  if (zuSpaet(f)) return `Frist abgelaufen am ${datum(frist(f))}, also ${FRIST_STUNDEN} Stunden vor der Prüfung.`;
   if (f.voraus && !BESTANDEN.includes(f.voraus)) return `Zuerst muss ${fach(f.voraus).name} (${f.voraus}) bestanden sein.`;
+  return '';
+}
+// Gründe, aus denen eine Abmeldung hier nicht möglich ist: Die Zeile ist dann ausgegraut.
+function abmeldesperre(f) {
+  if (wartet(f.nr)) return 'Ihre Abmeldung ist bereits in Bearbeitung.';
+  if (jetzt() >= new Date(f.termin)) return 'Abmeldung nicht möglich: Der Prüfungstermin ist vorbei.';
+  if (jetzt() > frist(f)) return `Abmeldung nicht möglich: Abmeldefrist endete am ${datum(frist(f))}.`;
+  if (WIEDERHOLUNG.includes(f.nr)) return 'Wiederholungsprüfung: Eine Abmeldung ist hier nicht möglich. Bitte wenden Sie sich telefonisch oder per E\u2011Mail direkt an das Prüfungsamt.';
   return '';
 }
 
@@ -489,37 +648,55 @@ function pruefeKopf(absenden) {
   return texte;
 }
 
+// Passt eine Zeile an die eingegebene Fachnummer an: Name, Studiengang und nur die möglichen Belegungs- und Prüfungsarten
+function passeAn(tr) {
+  const nr = $('.nr', tr).value.trim(), f = fach(nr), sg = $('.sg', tr), bel = $('.belart', tr), part = $('.part', tr);
+  if (nr === (tr.dataset.letzte || '')) return;
+  if (!nr) { sg.value = ''; tr.dataset.auto = ''; }
+  else if (!sg.value || sg.value === tr.dataset.auto) { sg.value = f ? f.sg : ''; tr.dataset.auto = sg.value; } // eigene Auswahl nicht überschreiben
+  $('.bez', tr).textContent = f ? f.name : '';
+  if (bel) bel.innerHTML = optionen(f ? f.bel : ALLE_BEL, nr && (!f || f.bel.includes(bel.value)) ? bel.value : '');
+  part.className = 'part ' + (f && f.art.length > 1 ? 'feld' : 'mitte');
+  part.innerHTML = !f ? '' : f.art.length > 1 ? `<select class="partwahl" aria-label="Prüfungsart">${optionen(f.art)}</select>` : f.art[0];
+  tr.dataset.letzte = nr;
+}
+function fuelleZeile(tr, nr, bel, art, sg) {
+  $('.nr', tr).value = nr; passeAn(tr);
+  if (bel && $('.belart', tr)) $('.belart', tr).value = bel;
+  if (art && $('.partwahl', tr)) $('.partwahl', tr).value = art;
+  if (sg) $('.sg', tr).value = sg;
+}
+const stand = tr => ['.nr', '.belart', '.partwahl', '.bem'].map(s => $(s, tr)?.value.trim() || '').join('|');
+
 // Liefert { fehler: [Texte], zeilen: [geprüfte Fächer] }
 function pruefe(absenden) {
+  const pflicht = absenden || streng;
   const erg = { fehler: [], zeilen: [] };
   if (seite !== 'belegung' && seite !== 'abmeldung') return erg;
   $('#heute').textContent = datum(jetzt());
   erg.fehler.push(...pruefeKopf(absenden));
 
   if (seite === 'abmeldung') for (const tr of $$('.eintrag', inhalt)) {
-    const f = fach(tr.dataset.nr), feld = $('.ab', tr);
-    const text = !feld.checked ? '' : wartet(f.nr) ? 'Ihre Abmeldung dafür ist bereits in Bearbeitung.' : zuSpaet(f) ? `Abmeldung nicht möglich: Die Frist endete am ${datum(frist(f))}, also ${FRIST_STUNDEN} Stunden vor der Prüfung.` : '';
-    melde(tr, 'fehler', text); rot(feld, text);
-    if (text) erg.fehler.push(text); else if (feld.checked) erg.zeilen.push({ f });
+    const f = fach(tr.dataset.nr), feld = $('.ab', tr), grund = abmeldesperre(f);
+    feld.disabled = !!grund; if (grund) feld.checked = false;
+    tr.classList.toggle('gesperrt', !!grund); melde(tr, /^(Wieder|Ihre)/.test(grund) ? 'info' : 'fehler', grund);
+    if (feld.checked) erg.zeilen.push({ f, art: f.art[0] });
   }
 
   if (seite === 'belegung') {
-    const falschesSemester = $('#semester').selectedIndex === 1 ? 'Die Belegung für das Sommersemester 2027 ist noch nicht geöffnet. Bitte wählen Sie das Wintersemester 2026/27.' : '';
-    $('#semfehler').textContent = falschesSemester; if (falschesSemester) erg.fehler.push(falschesSemester);
+    const zeitfehler = $('#semester').selectedIndex === 1 ? `Die Belegung für das Sommersemester 2027 ist noch nicht geöffnet. Bitte wählen Sie das ${SEMESTER.name}.` : !fensterOffen() && !korrektur ? fensterText() + ' Eine Belegung ist zurzeit nicht möglich.' : '';
+    if ($('#semfehler').textContent !== zeitfehler) $('#semfehler').textContent = zeitfehler;
+    if (zeitfehler) erg.fehler.push(zeitfehler);
     const gesehen = [];
     for (const tr of $$('.eintrag', inhalt)) {
-      const feld = $('.nr', tr), nr = feld.value.trim(), f = fach(nr), zusatz = !!tr.dataset.zusatz, sg = $('.sg', tr), bel = $('.belart', tr), bem = $('.bem', tr);
-      if (nr !== tr.dataset.letzte) { // Studiengang zur neuen Fachnummer ergänzen, eigene Auswahl aber nicht überschreiben
-        if (!sg.value || sg.value === tr.dataset.auto) { sg.value = f ? f.sg : ''; tr.dataset.auto = sg.value; }
-        tr.dataset.letzte = nr;
-      }
-      $('.bez', tr).textContent = f ? f.name : ''; $('.part', tr).textContent = f ? f.art : '';
-      const texte = [], tippt = nr.length < 5 && document.activeElement === feld && !absenden;
-      let fNr = false, fSg = false, fBel = false;
-      if (!nr) { if (absenden && (sg.value || bel?.value || bem?.value.trim())) { texte.push('Bitte geben Sie eine Fachnummer ein.'); fNr = true; } }
+      passeAn(tr);
+      const feld = $('.nr', tr), nr = feld.value.trim(), f = fach(nr), zusatz = !!tr.dataset.zusatz, sg = $('.sg', tr), bel = $('.belart', tr), part = $('.partwahl', tr), bem = $('.bem', tr);
+      const texte = [], tippt = !f && !/^\d{5,}$/.test(nr) && document.activeElement === feld && !absenden;
+      let fNr = false, fSg = false, fBel = false, fArt = false, info = '';
+      if (!nr) { if (pflicht && (sg.value || bel?.value || bem?.value.trim())) { texte.push('Bitte wählen Sie ein Fach oder löschen Sie die Zeile.'); fNr = true; } } // ganz leere Zeilen sind in Ordnung
       else if (!tippt) {
-        if (!/^\d{5}$/.test(nr)) { texte.push('Eine Fachnummer besteht aus genau 5 Ziffern.'); fNr = true; }
-        else if (!f) { texte.push(`Die Fachnummer ${nr} gibt es nicht. Bitte prüfen Sie die Nummer oder wählen Sie das Fach aus dem Verzeichnis.`); fNr = true; }
+        if (!/^\d{5}$/.test(nr)) { texte.push('Bitte wählen Sie ein Fach aus der Liste oder geben Sie die 5-stellige Fachnummer ein.'); fNr = true; }
+        else if (!f) { texte.push(`Die Fachnummer ${nr} gibt es nicht. Bitte prüfen Sie die Nummer oder wählen Sie das Fach aus der Liste.`); fNr = true; }
         else {
           const grund = sperre(f), konflikt = f.termin && [...gesehen, ...angemeldet.map(fach)].find(g => g.nr !== nr && g.termin && Math.abs(new Date(g.termin) - new Date(f.termin)) < PRUEFUNG_MINUTEN * 6e4);
           if (gesehen.some(g => g.nr === nr)) { texte.push(`${f.name} steht schon weiter oben im Formular.`); fNr = true; }
@@ -527,42 +704,68 @@ function pruefe(absenden) {
           else if (konflikt) { texte.push(`Terminkonflikt: Die Prüfung überschneidet sich mit ${konflikt.name} (${datum(new Date(konflikt.termin))}).`); fNr = true; }
           if (!sg.value) { texte.push('Bitte wählen Sie den Studiengang aus.'); fSg = true; }
           else if (sg.value !== f.sg) { texte.push(`Studiengang und Fachnummer passen nicht zusammen: ${f.name} gehört zu ${f.sg}, nicht zu ${sg.value}.`); fSg = true; }
-          if (!zusatz && !bel.value) { if (absenden) { texte.push('Bitte wählen Sie eine Belegungsart aus.'); fBel = true; } }
-          else if (!zusatz && !f.bel.includes(bel.value)) { texte.push(`${f.name} kann nicht als ${bel.value} belegt werden. Möglich: ${f.bel.join(' oder ')}.`); fBel = true; }
+          if (pflicht && bel && !bel.value) { texte.push('Bitte wählen Sie eine Belegungsart aus.'); fBel = true; }
+          if (pflicht && part && !part.value) { texte.push('Bitte wählen Sie eine Prüfungsart aus (PL benotet, SL unbenotet).'); fArt = true; }
+          if (tr.dataset.alt && tr.dataset.alt === stand(tr)) { // vom Dekan nicht genehmigt und noch unverändert
+            if (pflicht) { texte.push(`Studiendekan: ${tr.dataset.anmerkung}. Bitte ändern oder löschen Sie dieses Fach${zusatz ? '' : ' oder antworten Sie unter „Bemerkung“'}.`); fNr = true; } else info = 'Studiendekan: ' + tr.dataset.anmerkung;
+          }
           gesehen.push(f);
         }
       }
-      rot(feld, fNr); rot(sg, fSg); if (bel) rot(bel, fBel);
-      melde(tr, 'fehler', texte);
-      if (texte.length) erg.fehler.push(...texte); else if (f) erg.zeilen.push({ f, zusatz, bel: bel?.value, bem: bem?.value.trim() });
+      rot(feld, fNr); rot(sg, fSg); if (bel) rot(bel, fBel); if (part) rot(part, fArt);
+      melde(tr, texte.length ? 'fehler' : 'info', texte.length ? texte : info);
+      if (texte.length) erg.fehler.push(...texte); else if (f) erg.zeilen.push({ f, zusatz, bel: bel?.value, art: part ? part.value : f.art[0], bem: bem?.value.trim() });
     }
+    for (const t of ['t1', 't2']) $(`[data-minus="${t}"]`).disabled = $$(`#${t} .eintrag`).length < 2;
   }
   return erg;
 }
 
 function absenden() {
+  streng = true;
   const erg = pruefe(true), n = erg.fehler.length, sammel = $('#sammel');
-  const text = n ? `${n === 1 ? 'Eine Angabe ist' : n + ' Angaben sind'} nicht möglich. Bitte korrigieren Sie die rot markierten Stellen. Der Antrag wurde nicht weitergeleitet.`
+  const text = n ? `${n === 1 ? 'Eine Angabe ist' : n + ' Angaben sind'} nicht möglich. Bitte korrigieren Sie die rot markierten Stellen. Der Antrag wurde nicht abgeschickt.`
     : !erg.zeilen.length ? (seite === 'abmeldung' ? 'Bitte kreuzen Sie mindestens eine Prüfung an.' : 'Bitte tragen Sie mindestens ein Fach ein.')
     : !$('#zusage').checked ? 'Bitte setzen Sie das Häkchen zur Bestätigung vor dem Absenden.' : '';
   sammel.innerHTML = text ? `<div class="kasten fehler">${text}</div>` : '';
   if (text) { sammel.focus({ preventScroll: true }); sammel.scrollIntoView({ block: 'center' }); return; }
-  const a = { id: naechsteNr++, eigen: true, art: seite, person: PERSON, zeit: jetzt(), stand: WEG[seite][0], schritte: {}, zeilen: erg.zeilen };
-  antraege.push(a); verfolgt = a.id; zeigeAntrag(a.id);
+  let a = finde(korrektur);
+  if (a) { // Korrektur: gleicher Antrag, neuer Durchlauf. Schon genehmigte, unveränderte Fächer bleiben genehmigt.
+    erg.zeilen.forEach(z => z.ok = a.zeilen.some(q => q.ok && q.f === z.f && q.bel === z.bel && q.art === z.art && !!q.zusatz === !!z.zusatz));
+    Object.assign(a, { zeilen: erg.zeilen, zeit: jetzt(), stand: WEG[a.art][0], schritte: {}, von: '', grund: '', korrigiert: true });
+  } else { a = { id: naechsteNr++, eigen: true, art: seite, person: PERSON, zeit: jetzt(), stand: WEG[seite][0], schritte: {}, zeilen: erg.zeilen }; antraege.push(a); }
+  verfolgt = a.id; korrektur = 0; eigeneListe = 'offen'; erfolg = artname(a.art) + ' erfolgreich abgeschickt';
+  gehe('formulare'); $('#reiter').scrollIntoView({ block: 'start' });
 }
-function zeigeAntrag(id) { offenerAntrag = id; gehe('antrag'); $('.stand').focus({ preventScroll: true }); $('#reiter').scrollIntoView({ block: 'start' }); }
+function zeigeAntrag(id) { offenerAntrag = id; gehe('antrag'); $('#antragtitel').focus({ preventScroll: true }); $('#reiter').scrollIntoView({ block: 'start' }); }
 
-// Studiendekan unterschreibt oder Prüfungsamt bestätigt: Antrag geht zur nächsten Stelle
-function weiter() {
-  const a = antraege.find(x => x.id === offenerAntrag), weg = WEG[a.art]; if (a.eigen) verfolgt = a.id;
-  a.schritte[rolle] = jetzt(); a.stand = weg[weg.indexOf(rolle) + 1] || 'fertig';
-  if (a.stand === 'fertig' && a.eigen) { const nrn = a.zeilen.map(z => z.f.nr); angemeldet = a.art === 'belegung' ? angemeldet.concat(nrn) : angemeldet.filter(n => !nrn.includes(n)); }
-  zeigeHinweis(a.stand === 'amt' ? 'Unterschrieben und ans Prüfungsamt weitergeleitet' : 'Bestätigt und verbucht'); gehe('eingang');
+/* ---------- Zeilen löschen, mit Rückgängig ---------- */
+function loesche(tr) {
+  const t = tr.closest('tbody'), m = tr.nextElementSibling, nach = m.nextElementSibling, leer = !$('.nr', tr).value && !$('.sg', tr).value, letzte = $$('.eintrag', t).length === 1;
+  tr.remove(); m.remove(); let ersatz;
+  if (letzte) { t.insertAdjacentHTML('beforeend', zeile(tr.dataset.zusatz)); ersatz = $$('.eintrag', t)[0]; }
+  pruefe();
+  if (!leer) zeigeHinweis('Zeile gelöscht', { zurueck() { if (!t.isConnected) return; if (ersatz) { ersatz.nextElementSibling.remove(); ersatz.remove(); } t.insertBefore(tr, nach?.isConnected ? nach : null); tr.after(m); pruefe(); } });
 }
-function zurueckgeben() {
-  const grund = $('#grund').value.trim(); if (!grund) { $('#grund').focus(); zeigeHinweis('Bitte geben Sie einen Grund an'); return; }
-  const a = antraege.find(x => x.id === offenerAntrag); a.stand = 'zurueck'; a.von = rolle; a.grund = grund;
-  zeigeHinweis('Antrag zurückgegeben'); gehe('eingang');
+
+/* ---------- Auswahlliste an der Fachnummer ---------- */
+let listenfeld = null, markiert = -1;
+function oeffneAuswahl(feld, q = '') {
+  listenfeld = feld; markiert = -1; q = q.trim().toLowerCase();
+  const drin = $$('.nr', inhalt).filter(i => i !== feld).map(i => i.value.trim()), l = FAECHER.filter(f => (f.name + ' ' + f.nr).toLowerCase().includes(q));
+  auswahl.innerHTML = l.map(f => { const g = drin.includes(f.nr) ? 'Steht schon im Formular.' : sperre(f); return `<div role="option" id="o${f.nr}" data-nr="${f.nr}" aria-disabled="${!!g}" aria-selected="${feld.value.trim() === f.nr}"><span><b>${f.name}</b>${g ? `<small>${g}</small>` : ''}</span><span>${f.sg}</span><span>${f.nr}</span></div>`; }).join('') || '<p>Kein Fach gefunden.</p>';
+  const r = feld.getBoundingClientRect(), unten = innerHeight - r.bottom - $('.demo').offsetHeight;
+  auswahl.hidden = false; feld.setAttribute('aria-expanded', 'true');
+  auswahl.style.left = Math.max(8, Math.min(r.left, innerWidth - auswahl.offsetWidth - 8)) + scrollX + 'px';
+  auswahl.style.top = (unten < 260 && r.top > unten ? r.top - auswahl.offsetHeight - 4 : r.bottom + 4) + scrollY + 'px';
+  $('[aria-selected=true]', auswahl)?.scrollIntoView({ block: 'nearest' });
+}
+function schliesseAuswahl() { if (!listenfeld) return; auswahl.hidden = true; listenfeld.setAttribute('aria-expanded', 'false'); listenfeld.removeAttribute('aria-activedescendant'); listenfeld = null; }
+function nimm(nr) { const f = listenfeld; f.value = nr; schliesseAuswahl(); pruefe(); }
+function markiere(schritt) {
+  const l = $$('[role=option][aria-disabled=false]', auswahl); if (!l.length) return;
+  markiert = (markiert + schritt + l.length) % l.length; if (markiert < 0) markiert = 0;
+  l.forEach((o, i) => o.classList.toggle('an', i === markiert)); l[markiert].scrollIntoView({ block: 'nearest' }); listenfeld.setAttribute('aria-activedescendant', l[markiert].id);
 }
 
 /* ---------- Fachverzeichnis ---------- */
@@ -570,84 +773,107 @@ let zieltabelle = 't1';
 function zeigeVerzeichnis() {
   const q = $('#suchfach').value.trim().toLowerCase(), sg = $('#suchsg').value, drin = $$('.nr', inhalt).map(i => i.value.trim());
   const l = FAECHER.filter(f => (!sg || f.sg === sg) && (f.nr + ' ' + f.name).toLowerCase().includes(q));
-  $('#treffer').innerHTML = `<tr><th>Fach-Nr.</th><th>Fach</th><th>Studiengang</th><th>Prüfung</th><th></th></tr>` + (l.map(f => { const g = drin.includes(f.nr) ? 'Steht schon im Formular.' : sperre(f);
-    return `<tr class="${g ? 'zu' : ''}"><td>${f.nr}</td><td><b>${f.name}</b>${g ? `<small>${g}</small>` : ''}</td><td>${f.sg}</td><td>${f.termin ? datum(new Date(f.termin)) : 'keine'}</td><td>${g ? 'gesperrt' : `<button class="oeffnen" data-fach="${f.nr}">Wählen</button>`}</td></tr>`; }).join('') || '<tr><td colspan="5">Kein Fach gefunden.</td></tr>');
+  $('#treffer').innerHTML = `<tr><th>Fach</th><th>Fach-Nr.</th><th>Studiengang</th><th>Prüfung</th><th></th></tr>` + (l.map(f => { const g = drin.includes(f.nr) ? 'Steht schon im Formular.' : sperre(f);
+    return `<tr class="${g ? 'zu' : ''}"><td><b>${f.name}</b>${g ? `<small>${g}</small>` : ''}</td><td>${f.nr}</td><td>${f.sg}</td><td>${f.termin ? datum(new Date(f.termin)) : 'keine'}</td><td>${g ? 'gesperrt' : `<button class="oeffnen" data-fach="${f.nr}">Wählen</button>`}</td></tr>`; }).join('') || '<tr><td colspan="5">Kein Fach gefunden.</td></tr>');
 }
 function uebernehme(nr) {
   const frei = () => $$(`#${zieltabelle} .eintrag`).find(tr => !$('.nr', tr).value.trim());
   if (!frei()) $(`#${zieltabelle} tbody`).insertAdjacentHTML('beforeend', zeile(zieltabelle === 't2'));
-  const tr = frei(); $('.nr', tr).value = nr; if ($('.belart', tr)) $('.belart', tr).value = fach(nr).bel[0];
-  verzeichnis.close(); pruefe(); tr.scrollIntoView({ block: 'center' });
+  const tr = frei(); $('.nr', tr).value = nr; verzeichnis.close(); pruefe(); tr.scrollIntoView({ block: 'center' });
 }
 
 /* =====================================================================
    5. BEISPIELE in der Vorführleiste: füllen das Formular per Klick aus
    ===================================================================== */
-function vorbereiten(nummern, soll) { // eigene Anträge zu diesen Fächern entfernen, damit ein Beispiel mehrfach klappt
-  for (let i = antraege.length; i--;) if (antraege[i].eigen && antraege[i].zeilen.some(z => nummern.includes(z.f.nr))) antraege.splice(i, 1);
+function vorbereiten(nummern, soll, zeit) { // offene eigene Anträge zu diesen Fächern entfernen, damit ein Beispiel mehrfach klappt
+  for (let i = antraege.length; i--;) if (antraege[i].eigen && antraege[i].stand !== 'fertig' && antraege[i].zeilen.some(z => nummern.includes(z.f.nr))) antraege.splice(i, 1);
   angemeldet = angemeldet.filter(n => !nummern.includes(n)); if (soll) angemeldet.push(...nummern);
-  gehe(seite);
+  korrektur = 0; zeitfeld.value = zeit; gehe(seite);
 }
 function setzeKopf(k) { for (const n in k) $(`[data-kopf="${n}"]`).value = k[n]; }
-function fuelle(eintraege, k = {}) { // [[Fachnummer, Belegungsart, (falscher) Studiengang], ...]
-  vorbereiten(eintraege.map(e => e[0]));
-  const zeilen = $$('#t1 .eintrag');
-  eintraege.forEach((e, i) => { $('.nr', zeilen[i]).value = e[0]; $('.belart', zeilen[i]).value = e[1]; }); pruefe();
-  eintraege.forEach((e, i) => { if (e[2]) $('.sg', zeilen[i]).value = e[2]; });
-  setzeKopf(k); $('#zusage').checked = true; pruefe(); $(Object.keys(k).length ? '#kopf' : '#t1').scrollIntoView({ block: 'center' });
+function fuelle(eintraege, k = {}, zeit = ZEIT.belegung) { // [[Fachnummer, Belegungsart, Prüfungsart, (falscher) Studiengang], ...]
+  vorbereiten(eintraege.map(e => e[0]), false, zeit);
+  eintraege.forEach((e, i) => fuelleZeile($$('#t1 .eintrag')[i], ...e));
+  setzeKopf(k); $('#zusage').checked = true; pruefe(); $(zeit !== ZEIT.belegung || Object.keys(k).length ? '#kopf' : '#t1').scrollIntoView({ block: 'center' });
 }
 function kreuze(nummern, k = {}) {
-  vorbereiten(nummern, true); nummern.forEach(n => $(`[data-nr="${n}"] .ab`).checked = true);
+  vorbereiten(nummern, true, ZEIT.pruefung); nummern.forEach(n => $(`[data-nr="${n}"] .ab`).checked = true);
   setzeKopf(k); $('#zusage').checked = true; pruefe(); $(Object.keys(k).length ? '#kopf' : '#t3').scrollIntoView({ block: 'center' });
 }
 const BEISPIELE = {
   belegung: [
-    ['Alles richtig', () => fuelle([['20101', 'SpezM'], ['28201', 'W']])],
-    ['Zu spät', () => fuelle([['20101', 'SpezM'], ['20105', 'SpezM']])],
+    ['Alles richtig', () => fuelle([['20101', 'SpezM'], ['20110', 'W', 'PL'], ['28201', 'W']])],
+    ['Belegungsfenster zu', () => fuelle([['20101', 'SpezM']], {}, ZEIT.zu)],
     ['Falsche Fachnummer', () => fuelle([['29999', 'W']])],
     ['Falsche Matrikelnummer', () => fuelle([['20101', 'SpezM']], { matrikel: '123465' })],
-    ['Falscher Studiengang', () => fuelle([['20101', 'SpezM'], ['28201', 'W', 'HF']], { studiengang: 'IP' })],
+    ['Falscher Studiengang', () => fuelle([['20101', 'SpezM'], ['28201', 'W', '', 'HF']], { studiengang: 'IP' })],
     ['Terminkonflikt', () => fuelle([['20101', 'SpezM'], ['20112', 'W']])],
     ['Voraussetzung fehlt', () => fuelle([['20115', 'P']])]
   ],
   abmeldung: [
-    ['Alles richtig', () => kreuze(['20104'])], ['Zu spät', () => kreuze(['20103'])],
+    ['Alles richtig', () => kreuze(['20104'])],
+    ['Frist abgelaufen / Wiederholung', () => { if (!angemeldet.includes('20103')) angemeldet.push('20103'); korrektur = 0; zeitfeld.value = ZEIT.pruefung; gehe('abmeldung'); $('#t3').scrollIntoView({ block: 'center' }); }],
     ['Falsche Matrikelnummer', () => kreuze(['20104'], { matrikel: '123465' })]
-  ]
+  ],
+  antrag: [['Ein Fach nicht genehmigen', () => { const a = finde(offenerAntrag); a.zeilen.forEach((z, i) => { const n = i === a.zeilen.length - 1; z.ok = !n; z.nein = n; z.dekanBem = n ? 'Für Ihren Studiengang nicht anrechenbar' : ''; }); $('#dok').innerHTML = dokument(a, true); zeichneEntscheidung(); $('.urteil').closest('table').scrollIntoView({ block: 'center' }); }]]
 };
 
 /* =====================================================================
    6. KLICKS UND EINGABEN
    ===================================================================== */
 document.addEventListener('click', e => {
+  if (e.target.matches('.nr') && auswahl.hidden) return oeffneAuswahl(e.target); // zeigt immer alle Fächer, auch nach einer Auswahl
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if ('aus' in d) zeigeHinweis('Im Prototyp nicht verfügbar');
-  else if (d.rolle) { rolle = d.rolle; gehe(rolle === 'studi' ? 'formulare' : 'eingang'); scrollTo(0, 0); }
-  else if (d.folge) { rolle = d.folge; if (rolle === 'dekan') dekanVon = PERSON.studiengang; zeigeAntrag(verfolgt); }
-  else if (d.reiter) { if (d.reiter === 'studiengaenge') rolle = 'studi'; gehe(d.reiter); if (b.classList.contains('zurueck')) $('#reiter').scrollIntoView({ block: 'nearest' }); }
-  else if (d.formular) { gehe(d.formular); $('#reiter').scrollIntoView({ block: 'start' }); }
+  else if (d.rolle) { rolle = d.rolle; korrektur = 0; gehe(rolle === 'studi' ? 'formulare' : 'eingang'); scrollTo(0, 0); }
+  else if (d.folge) { rolle = d.folge; if (rolle === 'dekan') dekanVon = PERSON.studiengang; const v = finde(verfolgt); if (rolle === 'studi') eigeneListe = v.stand === 'fertig' ? 'zu' : 'offen'; zeigeAntrag(verfolgt); }
+  else if (d.reiter) { if (d.reiter === 'studiengaenge') rolle = 'studi'; korrektur = 0; gehe(d.reiter); if (!b.closest('#reiter')) $('#reiter').scrollIntoView({ block: 'nearest' }); }
+  else if (d.eigene) { eigeneListe = d.eigene; gehe('formulare'); $(`[data-eigene="${d.eigene}"]`).focus(); }
+  else if (d.formular) { korrektur = 0; gehe(d.formular); $('#reiter').scrollIntoView({ block: 'start' }); }
   else if (d.antrag) zeigeAntrag(+d.antrag);
+  else if ('bearbeiten' in d) { korrektur = offenerAntrag; gehe(finde(korrektur).art); $('#reiter').scrollIntoView({ block: 'start' }); }
+  else if (d.urteil) urteile(+d.i, d.urteil);
   else if ('weiter' in d) weiter();
+  else if ('ablehnen' in d) ablehnen();
   else if ('zurueckgeben' in d) { $('.grundform').hidden = false; $('#grund').focus(); }
   else if (d.beispiel) BEISPIELE[seite][d.beispiel][1]();
-  else if (d.waehlen) { zieltabelle = d.waehlen; $('#suchfach').value = ''; $('#suchsg').value = ''; zeigeVerzeichnis(); verzeichnis.showModal(); }
+  else if (d.waehlen) { zieltabelle = d.waehlen; $('#suchfach').value = ''; $('#suchsg').value = ''; zeigeVerzeichnis(); verzeichnis.showModal(); $('.vliste').scrollTop = 0; }
   else if (d.fach) uebernehme(d.fach);
   else if ('zu' in d) verzeichnis.close();
   else if ('neustart' in d) location.reload();
-  else if (d.plus) { const t = $('#' + d.plus + ' tbody'); t.insertAdjacentHTML('beforeend', zeile(d.plus === 't2')); $$('.nr', t).at(-1).focus(); }
+  else if ('rueckgaengig' in d) { $('#hinweis').hidden = true; rueckgaengig?.(); }
+  else if (d.zeit) { zeitfeld.value = ZEIT[d.zeit]; zeitGeaendert(); }
+  else if ('loeschen' in d) loesche(b.closest('tr'));
+  else if (d.minus) loesche($$(`#${d.minus} .eintrag`).at(-1));
+  else if (d.plus) { const t = $('#' + d.plus + ' tbody'); t.insertAdjacentHTML('beforeend', zeile(d.plus === 't2')); pruefe(); $$('.nr', t).at(-1).focus(); }
 });
-document.addEventListener('submit', e => { e.preventDefault(); e.target.matches('.grundform') ? zurueckgeben() : absenden(); });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.papier input')) e.preventDefault(); });
-inhalt.addEventListener('input', () => pruefe());
-inhalt.addEventListener('focusout', () => setTimeout(pruefe));
-zeitfeld.addEventListener('input', () => pruefe());
+function zeitGeaendert() { if (seite === 'belegung' || seite === 'abmeldung') pruefe(); else if (seite === 'formulare') gehe(seite); }
+document.addEventListener('submit', e => { e.preventDefault(); if (!e.target.matches('.grundform')) return absenden(); const g = $('#grund').value.trim(); if (g) zurueckgeben(g); else { $('#grund').focus(); zeigeHinweis('Bitte geben Sie einen Grund an'); } });
+document.addEventListener('keydown', e => {
+  if (e.target.matches('.nr')) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (auswahl.hidden) oeffneAuswahl(e.target); markiere(e.key === 'ArrowDown' ? 1 : -1); }
+    if (e.key === 'Escape' && listenfeld) schliesseAuswahl();
+    if (e.key === 'Enter' && listenfeld) { const o = $('.an', auswahl); if (o) nimm(o.dataset.nr); }
+  }
+  if (e.key === 'Enter' && e.target.matches('.papier input')) e.preventDefault();
+});
+auswahl.addEventListener('mousedown', e => { e.preventDefault(); const o = e.target.closest('[role=option]'); if (o && o.getAttribute('aria-disabled') === 'false') nimm(o.dataset.nr); });
+inhalt.addEventListener('input', e => {
+  if (e.target.matches('.nr')) oeffneAuswahl(e.target, e.target.value);
+  if (e.target.matches('.dekanbem')) { finde(offenerAntrag).zeilen[e.target.dataset.i].dekanBem = e.target.value; e.target.classList.remove('falsch'); }
+  if (e.target.closest('.filter')) zeichneListe();
+  pruefe();
+});
+inhalt.addEventListener('focusout', e => { if (e.target === listenfeld) schliesseAuswahl(); setTimeout(() => pruefe()); });
+addEventListener('resize', schliesseAuswahl);
+zeitfeld.addEventListener('input', zeitGeaendert);
 $('#dekanvon').addEventListener('change', e => { dekanVon = e.target.value; gehe('eingang'); });
 verzeichnis.addEventListener('input', zeigeVerzeichnis);
 
 $('#suchsg').innerHTML = '<option value="">Alle Studiengänge</option>' + Object.entries(STUDIENGAENGE).map(([k, n]) => `<option value="${k}">${k}, ${n}</option>`).join('');
 $('#dekanvon').innerHTML = Object.entries(STUDIENGAENGE).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
-zeitfeld.value = START_ZEIT;
+zeitfeld.value = ZEIT.belegung;
 gehe('formulare');
 </script>
 </body>
