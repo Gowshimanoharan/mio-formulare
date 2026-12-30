@@ -156,8 +156,11 @@ td.ok,td.warte,td.nein{font-weight:600}
 .dekanbem{width:100%;height:36px;border:1px solid var(--linie);padding:0 6px;font-size:14px}
 .abgelehnt td{background:var(--rotbg)!important}
 .unten{margin-top:20px}
-.gesperrt td{background:#ededed;color:#666}
-.gesperrt input{cursor:not-allowed}
+.papier td input[type=checkbox]{vertical-align:middle}
+.gesperrt{cursor:pointer}
+.papier .gesperrt input{appearance:none;-webkit-appearance:none;background:#c4c4c4;border:1px solid #8b8b8b;border-radius:3px;pointer-events:none;vertical-align:middle}
+.warum{width:22px;height:22px;margin-left:8px;border:1.5px solid var(--blau);border-radius:50%;background:#fff;color:var(--blau);font:700 13px/1 Georgia,serif;padding:0}
+.gesperrt:hover .warum,.warum[aria-expanded=true]{background:var(--blau);color:#fff}
 
 /* ---------- Pfeil an allen Auswahlfeldern, Auswahlliste der Fachnummer ---------- */
 select,input.nr{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%23333' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.5 3.5-4 3.5 4M2.5 11.5l3.5 4 3.5-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:10px 15px!important;padding-right:24px!important}
@@ -357,7 +360,7 @@ const tag = d => `${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.${d.getFullYear
 const datum = d => `${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]}, ${tag(d)}, ${zwei(d.getHours())}:${zwei(d.getMinutes())} Uhr`;
 const fensterVon = new Date(SEMESTER.belegungVon), fensterBis = new Date(SEMESTER.belegungBis);
 const fensterOffen = () => jetzt() >= fensterVon && jetzt() <= new Date(+fensterBis + 59999);
-const fensterText = () => jetzt() < fensterVon ? `Das Belegungsfenster öffnet am ${tag(fensterVon)}.` : `Anmeldefrist abgelaufen am ${datum(fensterBis)}.`;
+const fensterText = () => jetzt() < fensterVon ? `Das Belegungsfenster öffnet am ${tag(fensterVon)}.` : `Belegungsfrist abgelaufen am ${datum(fensterBis)}.`;
 const frist = f => new Date(new Date(f.termin) - ABMELDUNG_STUNDEN * 36e5);
 const fach = nr => FAECHER.find(f => f.nr === nr);
 // Vorlesungszeiten: 'Mo 09:45-11:15' lesen, anzeigen und auf Überschneidung prüfen
@@ -557,7 +560,8 @@ const SEITEN = {
       <p><b>Die auf diesem Formular angegebenen Abmeldungen von der Leistungsfeststellung bzw. Prüfung sind rechtsverbindlich.</b></p>
       <p><b>Hinweis für BAföG-Empfänger: Freiwillige Rücktritte können zum Verlust des BAföG-Anspruchs führen!</b></p>
       <div class="rolle"><table id="t3"><tr><th style="width:9%">abmelden</th><th style="width:9%">Fach-Nummer</th><th>Fachbezeichnung</th><th style="width:10%">Erstmalige Anmeldung</th><th style="width:20%">Datum der Prüfung</th><th style="width:20%">Abmeldung bis</th><th style="width:10%">Vermerk Prüfungsamt</th></tr>
-      ${l.map(f => `<tr class="eintrag" data-nr="${f.nr}"><td class="mitte"><input type="checkbox" class="ab" aria-label="${f.name} abmelden"${k && k.zeilen.some(z => z.f === f) ? ' checked' : ''}></td><td>${f.nr}</td><td>${f.name}</td><td class="mitte">${WIEDERHOLUNG.includes(f.nr) ? 'nein' : 'ja'}</td><td>${datum(new Date(f.termin))}</td><td>${WIEDERHOLUNG.includes(f.nr) ? 'nur über das Prüfungsamt' : datum(frist(f))}</td><td class="dekan"></td></tr><tr class="meldung" hidden><td colspan="7"></td></tr>`).join('') || '<tr><td colspan="7">Sie sind zu keiner Prüfung angemeldet.</td></tr>'}</table></div>
+      ${l.map(f => `<tr class="eintrag" data-nr="${f.nr}"><td class="mitte"><input type="checkbox" class="ab" aria-label="${f.name} abmelden"${k && k.zeilen.some(z => z.f === f) ? ' checked' : ''}></td><td>${f.nr}</td><td>${f.name}<button type="button" class="warum" data-warum aria-expanded="false" aria-label="${f.name}: Warum ist die Abmeldung nicht möglich?" hidden>i</button></td><td class="mitte">${WIEDERHOLUNG.includes(f.nr) ? 'nein' : 'ja'}</td><td>${datum(new Date(f.termin))}</td><td>${WIEDERHOLUNG.includes(f.nr) ? 'nur über das Prüfungsamt' : datum(frist(f))}</td><td class="dekan"></td></tr><tr class="meldung" hidden><td colspan="7" role="status"></td></tr>`).join('') || '<tr><td colspan="7">Sie sind zu keiner Prüfung angemeldet.</td></tr>'}</table></div>
+      <p class="klein" style="margin-top:10px!important">Graue Kästchen sind nicht auswählbar. Klicken Sie auf das Fach, um den Grund zu sehen.</p>
       <p style="margin-top:14px"><b>Kontrollieren Sie unbedingt Ihre vom Prüfungsamt verbuchten Abmeldungen.</b></p>
       ${abschluss('Ich möchte mich von den angekreuzten Prüfungen verbindlich abmelden.')}</form>`;
     pruefe();
@@ -689,7 +693,7 @@ const stand = tr => ['.nr', '.belart', '.partwahl', '.bem'].map(s => $(s, tr)?.v
 // Liefert { fehler: [Texte], zeilen: [geprüfte Fächer] }
 function pruefe(absenden) {
   const pflicht = absenden || streng;
-  const erg = { fehler: [], zeilen: [] };
+  const erg = { fehler: [], zeilen: [], zeit: '' };
   if (seite !== 'belegung' && seite !== 'abmeldung') return erg;
   $('#heute').textContent = datum(jetzt());
   erg.fehler.push(...pruefeKopf(absenden));
@@ -697,14 +701,16 @@ function pruefe(absenden) {
   if (seite === 'abmeldung') for (const tr of $$('.eintrag', inhalt)) {
     const f = fach(tr.dataset.nr), feld = $('.ab', tr), grund = abmeldesperre(f);
     feld.disabled = !!grund; if (grund) feld.checked = false;
-    tr.classList.toggle('gesperrt', !!grund); melde(tr, /^(Wieder|Ihre)/.test(grund) ? 'info' : 'fehler', grund);
+    tr.classList.toggle('gesperrt', !!grund); if (!grund) delete tr.dataset.auf; // Zeile bleibt weiß, nur das Kästchen ist grau
+    $('.warum', tr).hidden = !grund; $('.warum', tr).setAttribute('aria-expanded', !!tr.dataset.auf);
+    melde(tr, /^(Wieder|Ihre)/.test(grund) ? 'info' : 'fehler', tr.dataset.auf ? grund : ''); // Hinweis erst nach Klick auf das Fach
     if (feld.checked) erg.zeilen.push({ f, art: f.art[0] });
   }
 
   if (seite === 'belegung') {
     const zeitfehler = $('#semester').selectedIndex === 1 ? `Die Belegung für das Sommersemester 2027 ist noch nicht geöffnet. Bitte wählen Sie das ${SEMESTER.name}.` : !fensterOffen() && !korrektur ? fensterText() + ' Eine Belegung ist zurzeit nicht möglich.' : '';
     if ($('#semfehler').textContent !== zeitfehler) $('#semfehler').textContent = zeitfehler;
-    if (zeitfehler) erg.fehler.push(zeitfehler);
+    if (zeitfehler) { erg.fehler.push(zeitfehler); erg.zeit = zeitfehler; }
     const gesehen = [];
     for (const tr of $$('.eintrag', inhalt)) {
       passeAn(tr);
@@ -743,7 +749,8 @@ function absenden() {
   streng = true;
   if (korrektur && verfallen(finde(korrektur))) { $('#sammel').innerHTML = `<div class="kasten fehler">Die Korrekturfrist ist am ${datum(korrekturBis(finde(korrektur)))} abgelaufen. Der Antrag wurde nicht abgeschickt.</div>`; $('#sammel').scrollIntoView({ block: 'center' }); return; }
   const erg = pruefe(true), n = erg.fehler.length, sammel = $('#sammel');
-  const text = n ? `${n === 1 ? 'Eine Angabe ist' : n + ' Angaben sind'} nicht möglich. Bitte korrigieren Sie die rot markierten Stellen. Der Antrag wurde nicht abgeschickt.`
+  const text = erg.zeit ? 'Der Antrag wurde nicht abgeschickt. ' + ($('#semester').selectedIndex === 1 ? erg.zeit : jetzt() < fensterVon ? `Das Belegungsfenster ist noch nicht geöffnet. Sie können Ihre Belegung vom ${tag(fensterVon)} bis ${tag(fensterBis)} einreichen.` : `Die Belegungsfrist ist am ${datum(fensterBis)} abgelaufen. Für das ${SEMESTER.name} sind keine Belegungen mehr möglich.`)
+    : n ? `${n === 1 ? 'Eine Angabe ist' : n + ' Angaben sind'} nicht möglich. Bitte korrigieren Sie die rot markierten Stellen. Der Antrag wurde nicht abgeschickt.`
     : !erg.zeilen.length ? (seite === 'abmeldung' ? 'Bitte kreuzen Sie mindestens eine Prüfung an.' : 'Bitte tragen Sie mindestens ein Fach ein.')
     : !$('#zusage').checked ? 'Bitte setzen Sie das Häkchen zur Bestätigung vor dem Absenden.' : '';
   sammel.innerHTML = text ? `<div class="kasten fehler">${text}</div>` : '';
@@ -844,6 +851,7 @@ const BEISPIELE = {
    ===================================================================== */
 document.addEventListener('click', e => {
   if (e.target.matches('.nr') && auswahl.hidden) return oeffneAuswahl(e.target); // zeigt immer alle Fächer, auch nach einer Auswahl
+  const zu = e.target.closest('tr.gesperrt'); if (zu) { zu.dataset.auf ? delete zu.dataset.auf : zu.dataset.auf = 1; return pruefe(); }
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if ('aus' in d) zeigeHinweis('Im Prototyp nicht verfügbar');

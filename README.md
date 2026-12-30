@@ -23,7 +23,7 @@ Ziel ist, überflüssige Mehrarbeit zu vermeiden. Die Entscheidung bleibt bei de
 - **Fach:** Fachnummer vorhanden, passt zum Studiengang, nicht doppelt. Belegungs- und Prüfungsart bieten nur an, was das Fach erlaubt.
 - **Zulässigkeit:** Prüfung wird angeboten, Voraussetzung bestanden, nicht schon angemeldet, beantragt oder bestanden
 - **Stundenplan (nur Warnung):** Überschneiden sich zwei Vorlesungen, erscheint ein Hinweis. Belegen ist trotzdem möglich, die Entscheidung bleibt bei den Studierenden. Bei Wiederholungsprüfungen zählt die Vorlesung nicht.
-- **Abmeldung:** bis 24 Stunden vor der Prüfung und nur bei erstmaliger Anmeldung. Bei Wiederholungsprüfungen ist direkter Kontakt zum Prüfungsamt nötig.
+- **Abmeldung:** bis 24 Stunden vor der Prüfung und nur bei erstmaliger Anmeldung. Bei Wiederholungsprüfungen ist direkter Kontakt zum Prüfungsamt nötig. Nicht mögliche Prüfungen haben ein graues Kästchen, ein Klick auf das Fach zeigt den Grund.
 - **Vollständigkeit:** Pflichtangaben und Bestätigung. Ganz leere Zeilen sind in Ordnung.
 
 ## Vorführen
